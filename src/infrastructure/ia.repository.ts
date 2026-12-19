@@ -1,9 +1,7 @@
 import { supabase } from './supabase';
 import type { SeccionGenerada } from '../domain';
 
-// SOLO PARA PROBAR en la rama feat/dividir-letra-ia: apunta a la copia de prueba
-// de la función. Revertir este commit antes de unir la rama (debe ser generar-letra).
-const FUNCTIONS_URL = `${import.meta.env.VITE_SUPABASE_URL}/functions/v1/dividir-letra-prueba`;
+const FUNCTIONS_URL = `${import.meta.env.VITE_SUPABASE_URL}/functions/v1/generar-letra`;
 const ANON_KEY = import.meta.env.VITE_SUPABASE_PUBLISHABLE_KEY as string;
 
 // Dividir la letra suele tardar pocos segundos, pero a veces se demora más.
