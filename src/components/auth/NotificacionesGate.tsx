@@ -51,7 +51,7 @@ export function NotificacionesGate({ children }: { children: ReactNode }) {
           <h1 className="text-3xl font-bold text-brand-900">SionSync</h1>
         </div>
 
-        <div className="bg-white rounded-2xl border border-brand-100 p-6 shadow-sm text-center">
+        <div className="bg-white rounded-2xl border border-brand-100 p-6 shadow-xs text-center">
           <div className="w-14 h-14 rounded-full bg-brand-100 flex items-center justify-center mx-auto mb-4">
             <Bell className="w-7 h-7 text-brand-700" />
           </div>

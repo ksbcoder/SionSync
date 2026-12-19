@@ -181,13 +181,13 @@ export function ProgramacionHome() {
           <div className="flex items-center bg-gray-100 rounded-lg p-0.5 text-xs font-medium">
             <button
               onClick={() => setVerInactivas(false)}
-              className={`px-3 py-1.5 rounded-md transition-colors ${!verInactivas ? 'bg-white text-brand-700 shadow-sm' : 'text-gray-500'}`}
+              className={`px-3 py-1.5 rounded-md transition-colors ${!verInactivas ? 'bg-white text-brand-700 shadow-xs' : 'text-gray-500'}`}
             >
               Activas
             </button>
             <button
               onClick={() => setVerInactivas(true)}
-              className={`px-3 py-1.5 rounded-md transition-colors ${verInactivas ? 'bg-white text-brand-700 shadow-sm' : 'text-gray-500'}`}
+              className={`px-3 py-1.5 rounded-md transition-colors ${verInactivas ? 'bg-white text-brand-700 shadow-xs' : 'text-gray-500'}`}
             >
               Inactivas
             </button>
@@ -222,10 +222,10 @@ export function ProgramacionHome() {
               <div key={i} className="bg-white rounded-2xl border border-gray-100 p-4 animate-pulse">
                 <div className="flex items-center gap-2 mb-4">
                   <div className="w-2.5 h-2.5 rounded-full bg-gray-200" />
-                  <div className="h-4 w-28 bg-gray-200 rounded" />
+                  <div className="h-4 w-28 bg-gray-200 rounded-sm" />
                 </div>
                 <div className="flex items-center justify-between">
-                  <div className="h-3 w-40 bg-gray-100 rounded" />
+                  <div className="h-3 w-40 bg-gray-100 rounded-sm" />
                   <div className="h-8 w-8 bg-gray-100 rounded-lg" />
                 </div>
               </div>

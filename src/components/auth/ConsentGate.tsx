@@ -47,7 +47,7 @@ export function ConsentGate({ children }: { children: ReactNode }) {
           <h1 className="text-3xl font-bold text-brand-900">SionSync</h1>
         </div>
 
-        <div className="bg-white rounded-2xl border border-brand-100 p-6 shadow-sm">
+        <div className="bg-white rounded-2xl border border-brand-100 p-6 shadow-xs">
           <h2 className="text-lg font-semibold text-slate-800 mb-3 text-center">
             Política de Tratamiento de Datos
           </h2>

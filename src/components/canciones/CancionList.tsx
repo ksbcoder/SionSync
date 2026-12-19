@@ -60,7 +60,7 @@ export function CancionList() {
   };
 
   return (
-    <div className="min-h-svh bg-[#f8faff]">
+    <div className="min-h-svh bg-app">
       <header className="sticky top-0 bg-white border-b border-gray-200 flex items-center gap-2 px-4 py-3 z-30">
         <button
           onClick={() => navigate('/')}
@@ -76,11 +76,11 @@ export function CancionList() {
         <TabsCanciones activa="catalogo" />
       </div>
 
-      <div className="sticky top-[57px] bg-[#f8faff] px-4 pt-3 pb-2 z-20">
+      <div className="sticky top-[57px] bg-app px-4 pt-3 pb-2 z-20">
         <div className="relative max-w-2xl mx-auto">
           <Search className="absolute left-3 top-1/2 -translate-y-1/2 w-5 h-5 text-gray-400" />
           <input
-            className="w-full h-12 pl-10 pr-10 bg-white border border-gray-200 rounded-2xl text-base shadow-sm focus:outline-none focus:ring-2 focus:ring-brand-300"
+            className="w-full h-12 pl-10 pr-10 bg-white border border-gray-200 rounded-2xl text-base shadow-xs focus:outline-hidden focus:ring-2 focus:ring-brand-300"
             placeholder="Buscar canciones..."
             value={query}
             onChange={e => setQuery(e.target.value)}

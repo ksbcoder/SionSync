@@ -84,7 +84,7 @@ export function ProfileSheet({ isOpen, onClose }: ProfileSheetProps) {
                     value={editValue}
                     onChange={e => setEditValue(e.target.value.slice(0, 50))}
                     maxLength={50}
-                    className="w-full border border-brand-300 rounded-lg px-3 py-2 text-sm focus:outline-none focus:ring-2 focus:ring-brand-500"
+                    className="w-full border border-brand-300 rounded-lg px-3 py-2 text-sm focus:outline-hidden focus:ring-2 focus:ring-brand-500"
                     autoFocus
                     onKeyDown={e => {
                       if (e.key === 'Enter') handleSave();

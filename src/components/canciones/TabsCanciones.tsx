@@ -4,7 +4,7 @@ import { useNavigate } from 'react-router-dom';
 export function TabsCanciones({ activa }: { activa: 'catalogo' | 'sesiones' }) {
   const navigate = useNavigate();
   const base = 'flex-1 px-3 py-1.5 rounded-md transition-colors text-center';
-  const activo = 'bg-white text-brand-700 shadow-sm';
+  const activo = 'bg-white text-brand-700 shadow-xs';
   const inactivo = 'text-gray-500';
 
   return (

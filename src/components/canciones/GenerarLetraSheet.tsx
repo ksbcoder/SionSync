@@ -112,7 +112,7 @@ export function GenerarLetraSheet({ isOpen, onClose, titulo, autor, onAplicar, o
                         href={f.uri}
                         target="_blank"
                         rel="noopener noreferrer"
-                        className="text-xs text-brand-700 hover:underline break-words"
+                        className="text-xs text-brand-700 hover:underline wrap-break-word"
                       >
                         {f.titulo}
                       </a>
