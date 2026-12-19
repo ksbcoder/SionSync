@@ -89,7 +89,7 @@ export function Home() {
             disabled={!enabled}
             className={`w-full text-left p-5 bg-white rounded-2xl border transition-all flex items-center gap-4
               ${enabled
-                ? 'border-brand-100 hover:border-brand-300 hover:shadow-sm active:scale-[0.98]'
+                ? 'border-brand-100 hover:border-brand-300 hover:shadow-xs active:scale-[0.98]'
                 : 'border-gray-100 opacity-50 cursor-not-allowed'
               }`}
           >

@@ -93,7 +93,7 @@ export function LoginPage() {
           <h1 className="text-3xl font-bold text-brand-900">SionSync</h1>
         </div>
 
-        <div className="bg-white rounded-2xl border border-brand-100 p-6 shadow-sm">
+        <div className="bg-white rounded-2xl border border-brand-100 p-6 shadow-xs">
           <h2 className="text-lg font-semibold text-slate-800 mb-4 text-center">
             {isRegister ? 'Crear cuenta' : 'Iniciar sesión'}
           </h2>
@@ -125,7 +125,7 @@ export function LoginPage() {
               value={email}
               onChange={e => setEmail(e.target.value)}
               required
-              className="w-full px-4 py-3 rounded-xl border border-gray-200 focus:outline-none focus:border-brand-400 text-sm"
+              className="w-full px-4 py-3 rounded-xl border border-gray-200 focus:outline-hidden focus:border-brand-400 text-sm"
             />
             <div className="relative">
               <input
@@ -135,7 +135,7 @@ export function LoginPage() {
                 onChange={e => setPassword(e.target.value)}
                 required
                 minLength={6}
-                className="w-full px-4 py-3 pr-11 rounded-xl border border-gray-200 focus:outline-none focus:border-brand-400 text-sm"
+                className="w-full px-4 py-3 pr-11 rounded-xl border border-gray-200 focus:outline-hidden focus:border-brand-400 text-sm"
               />
               <button
                 type="button"

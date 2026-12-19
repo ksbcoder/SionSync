@@ -113,7 +113,7 @@ export function SeccionForm({ seccion, onGuardar, onCancelar }: SeccionFormProps
         {insertando ? (
           <div className="flex gap-2 items-center mt-2">
             <input
-              className="flex-1 border border-gray-300 rounded-lg px-3 py-2 text-base font-mono focus:outline-none focus:border-chord-dark"
+              className="flex-1 border border-gray-300 rounded-lg px-3 py-2 text-base font-mono focus:outline-hidden focus:border-chord-dark"
               placeholder="Ej: Am"
               value={acordeNuevo}
               onChange={e => setAcordeNuevo(capitalizarAcorde(e.target.value))}
@@ -175,7 +175,7 @@ export function SeccionForm({ seccion, onGuardar, onCancelar }: SeccionFormProps
           </div>
           <div className="flex gap-2">
             <input
-              className="flex-1 border border-gray-300 rounded-lg px-3 py-2 text-base font-mono focus:outline-none focus:border-chord-dark"
+              className="flex-1 border border-gray-300 rounded-lg px-3 py-2 text-base font-mono focus:outline-hidden focus:border-chord-dark"
               placeholder="Ej: Do Re Mi Fa"
               value={secuencia}
               onChange={e => setSecuencia(capitalizarAcorde(e.target.value))}

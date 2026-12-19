@@ -39,7 +39,7 @@ export function InactiveGate({ children }: { children: ReactNode }) {
             <h1 className="text-3xl font-bold text-brand-900">SionSync</h1>
           </div>
 
-          <div className="bg-white rounded-2xl border border-red-200 p-6 shadow-sm text-center">
+          <div className="bg-white rounded-2xl border border-red-200 p-6 shadow-xs text-center">
             <h2 className="text-lg font-semibold text-slate-800 mb-3">Cuenta desactivada</h2>
             <p className="text-sm text-slate-500 leading-relaxed mb-5">
               Tu cuenta ha sido desactivada por un administrador. Si crees que esto es un error,

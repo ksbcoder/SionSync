@@ -54,7 +54,7 @@ export function SesionList() {
   };
 
   return (
-    <div className="min-h-svh bg-[#f8faff]">
+    <div className="min-h-svh bg-app">
       <header className="sticky top-0 bg-white border-b border-gray-200 flex items-center gap-2 px-4 py-3 z-30">
         <button
           onClick={() => navigate('/')}
