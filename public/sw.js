@@ -33,7 +33,7 @@ self.addEventListener('fetch', e => {
 
 // Llega una notificación Push: mostrarla en pantalla.
 self.addEventListener('push', e => {
-  let datos = {};
+  let datos;
   try {
     datos = e.data ? e.data.json() : {};
   } catch {

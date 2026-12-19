@@ -28,6 +28,30 @@
     ],
     "react/set-state-in-effect": "off",
     "react/refs": "off",
-    "react/immutability": "off"
+    "react/immutability": "off",
+
+    // Reglas que traían las recomendadas de ESLint y typescript-eslint y que en
+    // oxlint no vienen en la categoría "correctness". Se activan a mano para
+    // revisar lo mismo que antes.
+    "no-case-declarations": "error",
+    "no-empty": "error",
+    "no-fallthrough": "error",
+    "no-prototype-builtins": "error",
+    "no-regex-spaces": "error",
+    "no-unexpected-multiline": "error",
+    "no-useless-assignment": "error",
+    "preserve-caught-error": "error",
+    "no-var": "error",
+    "prefer-const": "error",
+    "prefer-rest-params": "error",
+    "prefer-spread": "error",
+    "no-array-constructor": "error",
+    "typescript/ban-ts-comment": "error",
+    "typescript/no-empty-object-type": "error",
+    "typescript/no-explicit-any": "error",
+    "typescript/no-namespace": "error",
+    "typescript/no-require-imports": "error",
+    "typescript/no-unnecessary-type-constraint": "error",
+    "typescript/no-unsafe-function-type": "error"
   }
 }
