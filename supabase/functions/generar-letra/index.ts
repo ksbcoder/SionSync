@@ -123,13 +123,13 @@ Deno.serve(async (req) => {
       }),
     });
   } catch {
-    return json({ error: 'No se pudo contactar con el servicio de IA.' }, 502);
+    return json({ error: 'No se pudo dividir la letra en este momento. Intenta de nuevo.' }, 502);
   }
 
   if (!respGemini.ok) {
     const detalle = await respGemini.text().catch(() => '');
     console.error('Gemini error', respGemini.status, detalle);
-    const { status, error } = mensajeErrorGemini(respGemini.status, detalle, MODELO);
+    const { status, error } = mensajeErrorGemini(respGemini.status, detalle);
     return json({ error }, status);
   }
 
@@ -142,7 +142,7 @@ Deno.serve(async (req) => {
   try {
     parsed = extraerJSON(texto) as typeof parsed;
   } catch {
-    return json({ error: 'La IA devolvió una respuesta que no se pudo leer. Intenta de nuevo.' }, 502);
+    return json({ error: 'No se pudo leer el resultado. Intenta de nuevo.' }, 502);
   }
 
   const secciones = (parsed.secciones ?? [])
@@ -150,7 +150,7 @@ Deno.serve(async (req) => {
     .filter((s) => s.letra.length > 0);
 
   if (secciones.length === 0) {
-    return json({ error: 'La IA no pudo dividir la letra. Intenta de nuevo o agrégala a mano.' }, 502);
+    return json({ error: 'No se pudo dividir la letra. Intenta de nuevo o agrégala a mano.' }, 502);
   }
 
   // 5) La IA no puede cambiar la letra: si agregó o cambió palabras, se descarta.
@@ -158,7 +158,7 @@ Deno.serve(async (req) => {
   if (inventadas.length > 0) {
     console.error('La IA cambió la letra', inventadas);
     return json({
-      error: 'La IA cambió palabras de la letra, así que no se usó su resultado. Intenta de nuevo o divídela a mano.',
+      error: 'El resultado cambiaba palabras de tu letra, así que no se usó. Intenta de nuevo o divídela a mano.',
     }, 502);
   }
 

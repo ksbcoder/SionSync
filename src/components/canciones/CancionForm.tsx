@@ -2,6 +2,7 @@ import { useState } from 'react';
 import { useNavigate, useParams, useSearchParams, useLocation } from 'react-router-dom';
 import { ArrowLeft, Check, X } from 'lucide-react';
 import type { BotAvatarState } from 'bot-avatars';
+import { BorderBeam } from 'border-beam';
 import { useCanciones } from '../../hooks/useCanciones';
 import { useSesiones } from '../../hooks/useSesiones';
 import { useSecciones } from '../../hooks/useSecciones';
@@ -189,14 +190,17 @@ export function CancionForm({ cancionExistente }: CancionFormProps) {
               </button>
             </div>
           ) : (
-            <button
-              type="button"
-              onClick={() => setIaOpen(true)}
-              className="flex items-center justify-center gap-2.5 min-h-[44px] py-2 rounded-xl bg-accent-soft text-accent-strong font-medium text-sm hover:bg-accent-soft-strong transition-colors"
-            >
-              <BotAsistente state={estadoBot} size={40} />
-              Dividir letra con IA
-            </button>
+            // Borde con un giro sutil para invitar a usarlo sin distraer.
+            <BorderBeam size="md" colorVariant="ocean" strength={0.45} theme="dark" className="w-full">
+              <button
+                type="button"
+                onClick={() => setIaOpen(true)}
+                className="w-full flex items-center justify-center gap-2.5 min-h-[44px] py-2 rounded-xl bg-accent-soft text-accent-strong font-medium text-sm hover:bg-accent-soft-strong transition-colors"
+              >
+                <BotAsistente state={estadoBot} size={40} />
+                Dividir letra con IA
+              </button>
+            </BorderBeam>
           )
         )}
       </div>

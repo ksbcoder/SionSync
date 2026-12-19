@@ -6,7 +6,7 @@ import type { SeccionGenerada } from '../domain';
 const FUNCTIONS_URL = `${import.meta.env.VITE_SUPABASE_URL}/functions/v1/dividir-letra-prueba`;
 const ANON_KEY = import.meta.env.VITE_SUPABASE_PUBLISHABLE_KEY as string;
 
-// Dividir la letra suele tardar pocos segundos, pero la IA a veces se demora.
+// Dividir la letra suele tardar pocos segundos, pero a veces se demora más.
 // Por eso esta llamada usa su propio tiempo de espera amplio, en vez del cliente
 // de Supabase (que corta a los 15s).
 const TIMEOUT_MS = 60000;
@@ -32,9 +32,9 @@ export const iaRepository = {
       });
     } catch (e) {
       if (e instanceof DOMException && e.name === 'TimeoutError') {
-        throw new Error('La IA tardó demasiado en responder. Intenta de nuevo.', { cause: e });
+        throw new Error('Tardó demasiado en responder. Intenta de nuevo.', { cause: e });
       }
-      throw new Error('No se pudo conectar con el servicio de IA.', { cause: e });
+      throw new Error('No se pudo conectar. Revisa tu conexión e intenta de nuevo.', { cause: e });
     }
 
     const cuerpo = await resp.json().catch(() => null);

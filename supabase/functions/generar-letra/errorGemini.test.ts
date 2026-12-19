@@ -1,8 +1,6 @@
 import { describe, it, expect } from 'vitest';
 import { mensajeErrorGemini } from './errorGemini.ts';
 
-const MODELO = 'gemini-prueba';
-
 // Respuesta real de Google del 19-dic-2026: el plan gratis no cubre la búsqueda
 // de Google para el modelo. No trae QuotaFailure ni RetryInfo.
 const SIN_CUOTA_REAL = JSON.stringify({
@@ -26,42 +24,43 @@ function error429(violaciones: object[], retryDelay?: string): string {
 }
 
 describe('mensajeErrorGemini', () => {
-  it('el 429 real sin detalle de cuota no dice "intenta más tarde": avisa que el plan gratis no lo cubre', () => {
-    const r = mensajeErrorGemini(429, SIN_CUOTA_REAL, MODELO);
+  it('el 429 real sin detalle de cuota no dice "intenta más tarde": avisa que no está disponible', () => {
+    const r = mensajeErrorGemini(429, SIN_CUOTA_REAL);
     expect(r.status).toBe(429);
     expect(r.error).not.toMatch(/intenta más tarde/i);
-    expect(r.error).toMatch(/plan gratis/i);
+    expect(r.error).toMatch(/no está disponible/i);
+    expect(r.error).not.toMatch(/\bIA\b/);
   });
 
-  it('un 429 con "limit: 0" en el texto también es plan gratis sin cuota', () => {
+  it('un 429 con "limit: 0" en el texto también es cuota en 0', () => {
     const cuerpo = JSON.stringify({ error: { code: 429, message: 'Quota exceeded for metric: x, limit: 0, model: y', status: 'RESOURCE_EXHAUSTED' } });
-    expect(mensajeErrorGemini(429, cuerpo, MODELO).error).toMatch(/plan gratis/i);
+    expect(mensajeErrorGemini(429, cuerpo).error).toMatch(/no está disponible/i);
   });
 
-  it('un 429 con una cuota de valor 0 es plan gratis sin cuota', () => {
+  it('un 429 con una cuota de valor 0 es cuota en 0', () => {
     const cuerpo = error429([{ quotaId: 'GenerateRequestsPerDayPerProjectPerModel-FreeTier', quotaValue: '0' }]);
-    expect(mensajeErrorGemini(429, cuerpo, MODELO).error).toMatch(/plan gratis/i);
+    expect(mensajeErrorGemini(429, cuerpo).error).toMatch(/no está disponible/i);
   });
 
   it('el límite por minuto pide esperar los segundos que indica Google', () => {
     const cuerpo = error429([{ quotaId: 'GenerateRequestsPerMinutePerProjectPerModel-FreeTier', quotaValue: '10' }], '37.2s');
-    const r = mensajeErrorGemini(429, cuerpo, MODELO);
+    const r = mensajeErrorGemini(429, cuerpo);
     expect(r.status).toBe(429);
     expect(r.error).toMatch(/38 segundos/);
   });
 
   it('el límite diario pide intentar mañana', () => {
     const cuerpo = error429([{ quotaId: 'GenerateRequestsPerDayPerProjectPerModel-FreeTier', quotaValue: '20' }], '3600s');
-    const r = mensajeErrorGemini(429, cuerpo, MODELO);
-    expect(r.error).toMatch(/límite diario/i);
+    const r = mensajeErrorGemini(429, cuerpo);
+    expect(r.error).toMatch(/límite de hoy/i);
     expect(r.error).toMatch(/mañana/i);
   });
 
   it('un 429 que no es JSON se queda con el aviso genérico de límite', () => {
-    expect(mensajeErrorGemini(429, 'Too Many Requests', MODELO).error).toBe('Se alcanzó el límite de uso de la IA. Intenta más tarde.');
+    expect(mensajeErrorGemini(429, 'Too Many Requests').error).toBe('Hay demasiadas solicitudes en este momento. Intenta más tarde.');
   });
 
   it('otros errores devuelven 502', () => {
-    expect(mensajeErrorGemini(500, '{}', MODELO)).toEqual({ status: 502, error: 'La IA no pudo procesar la solicitud.' });
+    expect(mensajeErrorGemini(500, '{}')).toEqual({ status: 502, error: 'No se pudo dividir la letra. Intenta de nuevo.' });
   });
 });
