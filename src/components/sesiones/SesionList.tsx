@@ -54,16 +54,16 @@ export function SesionList() {
   };
 
   return (
-    <div className="min-h-svh bg-app">
-      <header className="sticky top-0 bg-white border-b border-gray-200 flex items-center gap-2 px-4 py-3 z-30">
+    <div className="min-h-svh bg-canvas">
+      <header className="sticky top-0 bg-surface border-b border-line flex items-center gap-2 px-4 py-3 z-30">
         <button
           onClick={() => navigate('/')}
-          className="min-h-[44px] min-w-[44px] flex items-center justify-center text-gray-600 hover:bg-gray-100 rounded-xl"
+          className="min-h-[44px] min-w-[44px] flex items-center justify-center text-ink-muted hover:bg-surface-2 rounded-xl"
           aria-label="Volver al inicio"
         >
           <ArrowLeft className="w-5 h-5" />
         </button>
-        <h1 className="flex-1 text-lg font-semibold text-gray-800">Canciones</h1>
+        <h1 className="flex-1 text-lg font-semibold text-ink">Canciones</h1>
       </header>
 
       <div className="px-4 pt-3 pb-2">

@@ -57,18 +57,18 @@ export function DividirLetraSheet({ isOpen, onClose, onAplicar, onProcesandoChan
 
         {!loading && !secciones && (
           <>
-            <p className="text-sm text-gray-600 shrink-0">
+            <p className="text-sm text-ink-muted shrink-0">
               Pega la letra completa. La IA solo la divide en secciones: no cambia ni agrega palabras.
             </p>
             <textarea
-              className="w-full flex-1 min-h-48 border border-gray-300 rounded-xl px-3 py-3 text-base leading-relaxed resize-none focus:outline-hidden focus:ring-2 focus:ring-brand-300"
+              className="w-full flex-1 min-h-48 border border-line-strong rounded-xl px-3 py-3 text-base leading-relaxed resize-none focus:outline-hidden focus:ring-2 focus:ring-accent"
               placeholder={EJEMPLO}
               value={texto}
               onChange={e => setTexto(e.target.value)}
               aria-label="Letra de la canción"
             />
             {excedido && (
-              <p className="text-xs text-danger shrink-0">
+              <p className="text-xs text-danger-ink shrink-0">
                 La letra es muy larga: el máximo es {LARGO_MAXIMO_LETRA_IA} caracteres y tiene {largo}.
               </p>
             )}
@@ -86,21 +86,21 @@ export function DividirLetraSheet({ isOpen, onClose, onAplicar, onProcesandoChan
 
         {!loading && secciones && (
           <>
-            <div className="flex items-start gap-2 bg-brand-100/60 border border-brand-100 rounded-xl p-3 shrink-0">
-              <Sparkles className="w-4 h-4 text-brand-700 mt-0.5 shrink-0" />
-              <p className="text-xs text-brand-900 leading-relaxed">
+            <div className="flex items-start gap-2 bg-accent-soft border border-accent-line rounded-xl p-3 shrink-0">
+              <Sparkles className="w-4 h-4 text-accent mt-0.5 shrink-0" />
+              <p className="text-xs text-accent-strong leading-relaxed">
                 La IA solo ordenó tu letra en secciones. <strong>Revisa que los tipos estén bien</strong>
                 {' '}(verso, coro…). Podrás editarla luego.
               </p>
             </div>
-            <p className="text-xs text-gray-400 shrink-0">
+            <p className="text-xs text-ink-subtle shrink-0">
               {secciones.length} {secciones.length === 1 ? 'sección' : 'secciones'}
             </p>
             <div className="flex flex-col gap-3 flex-1 min-h-0 overflow-y-auto">
               {secciones.map((s, i) => (
-                <div key={i} className="border border-gray-200 rounded-xl p-3">
+                <div key={i} className="border border-line rounded-xl p-3">
                   <SeccionBadge tipo={s.tipo} />
-                  <p className="mt-2 text-sm text-gray-700 whitespace-pre-wrap leading-relaxed">{s.letra}</p>
+                  <p className="mt-2 text-sm text-ink whitespace-pre-wrap leading-relaxed">{s.letra}</p>
                 </div>
               ))}
             </div>

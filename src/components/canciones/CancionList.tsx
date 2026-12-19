@@ -60,27 +60,27 @@ export function CancionList() {
   };
 
   return (
-    <div className="min-h-svh bg-app">
-      <header className="sticky top-0 bg-white border-b border-gray-200 flex items-center gap-2 px-4 py-3 z-30">
+    <div className="min-h-svh bg-canvas">
+      <header className="sticky top-0 bg-surface border-b border-line flex items-center gap-2 px-4 py-3 z-30">
         <button
           onClick={() => navigate('/')}
-          className="min-h-[44px] min-w-[44px] flex items-center justify-center text-gray-600 hover:bg-gray-100 rounded-xl"
+          className="min-h-[44px] min-w-[44px] flex items-center justify-center text-ink-muted hover:bg-surface-2 rounded-xl"
           aria-label="Volver al inicio"
         >
           <ArrowLeft className="w-5 h-5" />
         </button>
-        <h1 className="flex-1 text-lg font-semibold text-gray-800">Canciones</h1>
+        <h1 className="flex-1 text-lg font-semibold text-ink">Canciones</h1>
       </header>
 
       <div className="px-4 pt-3">
         <TabsCanciones activa="catalogo" />
       </div>
 
-      <div className="sticky top-[57px] bg-app px-4 pt-3 pb-2 z-20">
+      <div className="sticky top-[57px] bg-canvas px-4 pt-3 pb-2 z-20">
         <div className="relative max-w-2xl mx-auto">
-          <Search className="absolute left-3 top-1/2 -translate-y-1/2 w-5 h-5 text-gray-400" />
+          <Search className="absolute left-3 top-1/2 -translate-y-1/2 w-5 h-5 text-ink-subtle" />
           <input
-            className="w-full h-12 pl-10 pr-10 bg-white border border-gray-200 rounded-2xl text-base shadow-xs focus:outline-hidden focus:ring-2 focus:ring-brand-300"
+            className="w-full h-12 pl-10 pr-10 bg-surface border border-line rounded-2xl text-base shadow-xs focus:outline-hidden focus:ring-2 focus:ring-accent"
             placeholder="Buscar canciones..."
             value={query}
             onChange={e => setQuery(e.target.value)}
@@ -88,7 +88,7 @@ export function CancionList() {
           {query && (
             <button
               onClick={() => setQuery('')}
-              className="absolute right-3 top-1/2 -translate-y-1/2 text-gray-400 hover:text-gray-600 transition-colors"
+              className="absolute right-3 top-1/2 -translate-y-1/2 text-ink-subtle hover:text-ink-muted transition-colors"
             >
               <X className="w-5 h-5" />
             </button>

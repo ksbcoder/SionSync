@@ -6,7 +6,7 @@ interface LayoutProps {
 
 export function Layout({ children }: LayoutProps) {
   return (
-    <div className="min-h-svh bg-gray-50">
+    <div className="min-h-svh bg-canvas">
       {children}
     </div>
   );

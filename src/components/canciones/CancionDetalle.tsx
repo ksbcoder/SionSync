@@ -75,11 +75,11 @@ export function CancionDetalle() {
 
   if (!cancion) {
     return (
-      <div className="min-h-svh bg-gray-50 flex flex-col items-center justify-center gap-4 p-8 text-center">
-        <p className="text-gray-500">Canción no encontrada</p>
+      <div className="min-h-svh bg-canvas flex flex-col items-center justify-center gap-4 p-8 text-center">
+        <p className="text-ink-muted">Canción no encontrada</p>
         <button
           onClick={() => navigate('/canciones')}
-          className="min-h-[44px] px-6 bg-brand-100 text-brand-900 rounded-lg font-medium text-sm hover:opacity-90"
+          className="min-h-[44px] px-6 bg-accent-soft text-accent-strong rounded-lg font-medium text-sm hover:opacity-90"
         >
           Volver a canciones
         </button>
@@ -88,29 +88,29 @@ export function CancionDetalle() {
   }
 
   return (
-    <div className="min-h-svh bg-gray-50">
-      <header className="sticky top-0 bg-white border-b border-gray-200 flex items-center gap-2 px-4 py-3 z-10">
-        <button onClick={() => navigate(rutaVolver)} className="min-h-[44px] min-w-[44px] flex items-center justify-center text-gray-600 hover:bg-gray-100 rounded-xl">
+    <div className="min-h-svh bg-canvas">
+      <header className="sticky top-0 bg-surface border-b border-line flex items-center gap-2 px-4 py-3 z-10">
+        <button onClick={() => navigate(rutaVolver)} className="min-h-[44px] min-w-[44px] flex items-center justify-center text-ink-muted hover:bg-surface-2 rounded-xl">
           <ArrowLeft className="w-5 h-5" />
         </button>
-        <h1 className="flex-1 text-lg font-semibold text-gray-800 truncate">{cancion.titulo}</h1>
-        <button onClick={() => navigate(`/cancion/${id}/presentacion`)} className="min-h-[44px] min-w-[44px] flex items-center justify-center text-gray-500 hover:bg-gray-100 rounded-xl" title="Modo presentación">
+        <h1 className="flex-1 text-lg font-semibold text-ink truncate">{cancion.titulo}</h1>
+        <button onClick={() => navigate(`/cancion/${id}/presentacion`)} className="min-h-[44px] min-w-[44px] flex items-center justify-center text-ink-muted hover:bg-surface-2 rounded-xl" title="Modo presentación">
           <Presentation className="w-5 h-5" />
         </button>
-        <button onClick={() => setMenuOpen(true)} className="min-h-[44px] min-w-[44px] flex items-center justify-center text-gray-500 hover:bg-gray-100 rounded-xl">
+        <button onClick={() => setMenuOpen(true)} className="min-h-[44px] min-w-[44px] flex items-center justify-center text-ink-muted hover:bg-surface-2 rounded-xl">
           <MoreHorizontal className="w-5 h-5" />
         </button>
       </header>
 
       {(cancion.tonalidad || cancion.tempo) && (
-        <div className="px-4 py-3 bg-white border-b border-gray-100 flex gap-3 overflow-x-auto">
+        <div className="px-4 py-3 bg-surface border-b border-line flex gap-3 overflow-x-auto">
           {cancion.tonalidad && (
-            <span className="bg-brand-100 text-brand-900 px-2.5 py-0.5 rounded-full text-xs font-medium shrink-0">
+            <span className="bg-accent-soft text-accent-strong px-2.5 py-0.5 rounded-full text-xs font-medium shrink-0">
               Tono: {cancion.tonalidad}
             </span>
           )}
           {cancion.tempo && (
-            <span className="bg-gray-100 text-gray-600 px-2.5 py-0.5 rounded-full text-xs font-medium shrink-0">
+            <span className="bg-surface-2 text-ink-muted px-2.5 py-0.5 rounded-full text-xs font-medium shrink-0">
               Tempo: {cancion.tempo} BPM
             </span>
           )}
@@ -168,44 +168,44 @@ export function CancionDetalle() {
           {canEdit && (
             <button
               onClick={() => { navigate(`/cancion/${id}/editar`, { state: { volverAlMenu: true } }); setMenuOpen(false); }}
-              className="w-full text-left p-4 rounded-xl hover:bg-gray-50 border border-gray-200 transition-colors flex items-center gap-3"
+              className="w-full text-left p-4 rounded-xl hover:bg-surface-2 border border-line transition-colors flex items-center gap-3"
             >
-              <Pencil className="w-5 h-5 text-brand-700" />
+              <Pencil className="w-5 h-5 text-accent" />
               <div>
-                <p className="font-medium text-gray-800">Editar canción</p>
-                <p className="text-xs text-gray-400 mt-0.5">Modificar letra, tono y datos</p>
+                <p className="font-medium text-ink">Editar canción</p>
+                <p className="text-xs text-ink-subtle mt-0.5">Modificar letra, tono y datos</p>
               </div>
             </button>
           )}
           <button
             onClick={() => { navigate(`/cancion/${id}/presentacion`); setMenuOpen(false); }}
-            className="w-full text-left p-4 rounded-xl hover:bg-gray-50 border border-gray-200 transition-colors flex items-center gap-3"
+            className="w-full text-left p-4 rounded-xl hover:bg-surface-2 border border-line transition-colors flex items-center gap-3"
           >
-            <Presentation className="w-5 h-5 text-brand-700" />
+            <Presentation className="w-5 h-5 text-accent" />
             <div>
-              <p className="font-medium text-gray-800">Modo presentación</p>
-              <p className="text-xs text-gray-400 mt-0.5">Mostrar la letra en pantalla completa</p>
+              <p className="font-medium text-ink">Modo presentación</p>
+              <p className="text-xs text-ink-subtle mt-0.5">Mostrar la letra en pantalla completa</p>
             </div>
           </button>
           <button
             onClick={() => { setDetallesOpen(true); setMenuOpen(false); }}
-            className="w-full text-left p-4 rounded-xl hover:bg-gray-50 border border-gray-200 transition-colors flex items-center gap-3"
+            className="w-full text-left p-4 rounded-xl hover:bg-surface-2 border border-line transition-colors flex items-center gap-3"
           >
-            <Info className="w-5 h-5 text-stage-muted" />
+            <Info className="w-5 h-5 text-ink-subtle" />
             <div>
-              <p className="font-medium text-gray-800">Detalles</p>
-              <p className="text-xs text-gray-400 mt-0.5">Ver quién creó y modificó</p>
+              <p className="font-medium text-ink">Detalles</p>
+              <p className="text-xs text-ink-subtle mt-0.5">Ver quién creó y modificó</p>
             </div>
           </button>
           {canEdit && (
             <button
               onClick={() => { setConfirmCancion(true); setMenuOpen(false); }}
-              className="w-full text-left p-4 rounded-xl hover:bg-red-50 border border-red-100 transition-colors flex items-center gap-3"
+              className="w-full text-left p-4 rounded-xl hover:bg-danger-soft border border-danger-line transition-colors flex items-center gap-3"
             >
-              <Trash2 className="w-5 h-5 text-danger" />
+              <Trash2 className="w-5 h-5 text-danger-ink" />
               <div>
-                <p className="font-medium text-danger">Eliminar canción</p>
-                <p className="text-xs text-gray-400 mt-0.5">Esta acción no se puede deshacer</p>
+                <p className="font-medium text-danger-ink">Eliminar canción</p>
+                <p className="text-xs text-ink-subtle mt-0.5">Esta acción no se puede deshacer</p>
               </div>
             </button>
           )}
@@ -215,24 +215,24 @@ export function CancionDetalle() {
       <BottomSheet isOpen={detallesOpen} onClose={() => { setDetallesOpen(false); setMenuOpen(true); }} title="Detalles">
         <div className="flex flex-col gap-4 text-sm">
           <div>
-            <p className="text-gray-400 text-xs uppercase tracking-wide mb-1">Creado por</p>
-            <p className="text-gray-800 font-medium">{creadorNombre ?? 'Desconocido'}</p>
+            <p className="text-ink-subtle text-xs uppercase tracking-wide mb-1">Creado por</p>
+            <p className="text-ink font-medium">{creadorNombre ?? 'Desconocido'}</p>
           </div>
           <div>
-            <p className="text-gray-400 text-xs uppercase tracking-wide mb-1">Fecha de creación</p>
-            <p className="text-gray-800 font-medium">
+            <p className="text-ink-subtle text-xs uppercase tracking-wide mb-1">Fecha de creación</p>
+            <p className="text-ink font-medium">
               {cancion?.created_at ? new Date(cancion.created_at).toLocaleDateString('es-CO', { year: 'numeric', month: 'long', day: 'numeric', hour: '2-digit', minute: '2-digit' }) : '—'}
             </p>
           </div>
           <div>
-            <p className="text-gray-400 text-xs uppercase tracking-wide mb-1">Última modificación</p>
-            <p className="text-gray-800 font-medium">
+            <p className="text-ink-subtle text-xs uppercase tracking-wide mb-1">Última modificación</p>
+            <p className="text-ink font-medium">
               {cancion?.updated_at ? new Date(cancion.updated_at).toLocaleDateString('es-CO', { year: 'numeric', month: 'long', day: 'numeric', hour: '2-digit', minute: '2-digit' }) : '—'}
             </p>
           </div>
           <div>
-            <p className="text-gray-400 text-xs uppercase tracking-wide mb-1">Modificado por</p>
-            <p className="text-gray-800 font-medium">{modificadorNombre ?? 'Desconocido'}</p>
+            <p className="text-ink-subtle text-xs uppercase tracking-wide mb-1">Modificado por</p>
+            <p className="text-ink font-medium">{modificadorNombre ?? 'Desconocido'}</p>
           </div>
         </div>
       </BottomSheet>

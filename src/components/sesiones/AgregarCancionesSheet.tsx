@@ -79,7 +79,7 @@ export function AgregarCancionesSheet({ isOpen, onClose, sesionId, idsEnSesion, 
         {canCreateCanciones && (
           <button
             onClick={() => navigate(`/cancion/nueva?sesion=${sesionId}`)}
-            className="w-full flex items-center gap-3 p-3 rounded-xl border border-brand-200 bg-brand-50 text-brand-800 hover:bg-brand-100 transition-colors"
+            className="w-full flex items-center gap-3 p-3 rounded-xl border border-accent-line bg-accent-soft text-accent-strong hover:bg-accent-soft-strong transition-colors"
           >
             <Plus className="w-5 h-5" />
             <span className="text-sm font-medium">Crear una canción nueva</span>
@@ -87,9 +87,9 @@ export function AgregarCancionesSheet({ isOpen, onClose, sesionId, idsEnSesion, 
         )}
 
         <div className="relative">
-          <Search className="absolute left-3 top-1/2 -translate-y-1/2 w-5 h-5 text-gray-400" />
+          <Search className="absolute left-3 top-1/2 -translate-y-1/2 w-5 h-5 text-ink-subtle" />
           <input
-            className="w-full h-11 pl-10 pr-10 bg-gray-50 border border-gray-200 rounded-xl text-base focus:outline-hidden focus:ring-2 focus:ring-brand-300"
+            className="w-full h-11 pl-10 pr-10 bg-surface-2 border border-line rounded-xl text-base focus:outline-hidden focus:ring-2 focus:ring-accent"
             placeholder="Buscar en el catálogo..."
             value={query}
             onChange={e => setQuery(e.target.value)}
@@ -97,7 +97,7 @@ export function AgregarCancionesSheet({ isOpen, onClose, sesionId, idsEnSesion, 
           {query && (
             <button
               onClick={() => setQuery('')}
-              className="absolute right-3 top-1/2 -translate-y-1/2 text-gray-400 hover:text-gray-600"
+              className="absolute right-3 top-1/2 -translate-y-1/2 text-ink-subtle hover:text-ink-muted"
             >
               <X className="w-5 h-5" />
             </button>
@@ -107,7 +107,7 @@ export function AgregarCancionesSheet({ isOpen, onClose, sesionId, idsEnSesion, 
         {!cargado ? (
           <OrbeLoader text="Cargando catálogo..." />
         ) : disponibles.length === 0 ? (
-          <p className="text-sm text-gray-400 py-4 text-center">
+          <p className="text-sm text-ink-subtle py-4 text-center">
             {query ? `No se encontró "${query}"` : 'No hay más canciones en el catálogo para agregar'}
           </p>
         ) : (
@@ -119,27 +119,27 @@ export function AgregarCancionesSheet({ isOpen, onClose, sesionId, idsEnSesion, 
                   key={cancion.id}
                   onClick={() => toggle(cancion.id)}
                   className={`w-full text-left p-3 rounded-xl transition-colors flex items-center justify-between gap-2 ${
-                    selected ? 'bg-brand-50 border-2 border-brand-300' : 'hover:bg-gray-50 border border-gray-200'
+                    selected ? 'bg-accent-soft border-2 border-accent' : 'hover:bg-surface-2 border border-line'
                   }`}
                 >
                   <span className="flex-1 min-w-0">
-                    <span className="block text-sm font-medium text-gray-800 wrap-break-word">{cancion.titulo}</span>
+                    <span className="block text-sm font-medium text-ink wrap-break-word">{cancion.titulo}</span>
                     {cancion.autor ? (
-                      <span className="block text-xs text-gray-400 wrap-break-word">{cancion.autor}</span>
+                      <span className="block text-xs text-ink-subtle wrap-break-word">{cancion.autor}</span>
                     ) : (
-                      cancion.descripcion && <span className="block text-xs text-gray-400 italic wrap-break-word line-clamp-2">{cancion.descripcion}</span>
+                      cancion.descripcion && <span className="block text-xs text-ink-subtle italic wrap-break-word line-clamp-2">{cancion.descripcion}</span>
                     )}
                   </span>
                   <span className="flex items-center gap-2 shrink-0">
-                    {cancion.tonalidad && <span className="w-px h-8 bg-gray-200 self-center" aria-hidden="true" />}
+                    {cancion.tonalidad && <span className="w-px h-8 bg-surface-3 self-center" aria-hidden="true" />}
                     {cancion.tonalidad && (
                       <span className="w-12 flex justify-center">
-                        <span className="bg-brand-100 text-brand-900 px-2 py-0.5 rounded-full text-xs font-medium">
+                        <span className="bg-accent-soft text-accent-strong px-2 py-0.5 rounded-full text-xs font-medium">
                           {cancion.tonalidad}
                         </span>
                       </span>
                     )}
-                    {selected && <Check className="w-5 h-5 text-brand-700" />}
+                    {selected && <Check className="w-5 h-5 text-accent" />}
                   </span>
                 </button>
               );

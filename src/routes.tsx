@@ -21,7 +21,7 @@ const ProgramacionHome = lazy(() => import('./components/programacion/Programaci
 
 function LazyFallback() {
   return (
-    <div className="min-h-svh bg-app flex items-center justify-center">
+    <div className="min-h-svh bg-canvas flex items-center justify-center">
       <OrbeLoader />
     </div>
   );

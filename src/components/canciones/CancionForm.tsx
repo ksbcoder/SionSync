@@ -104,24 +104,24 @@ export function CancionForm({ cancionExistente }: CancionFormProps) {
   const esEdicion = !!cancionExistente;
 
   return (
-    <div className="min-h-svh bg-gray-50 flex flex-col">
-      <header className="sticky top-0 bg-white border-b border-gray-200 flex items-center gap-3 px-4 py-3 z-10">
+    <div className="min-h-svh bg-canvas flex flex-col">
+      <header className="sticky top-0 bg-surface border-b border-line flex items-center gap-3 px-4 py-3 z-10">
         <button
           onClick={volver}
-          className="min-h-[44px] min-w-[44px] flex items-center justify-center text-gray-600 hover:bg-gray-100 rounded-xl"
+          className="min-h-[44px] min-w-[44px] flex items-center justify-center text-ink-muted hover:bg-surface-2 rounded-xl"
         >
           <ArrowLeft className="w-5 h-5" />
         </button>
-        <h1 className="text-lg font-semibold text-gray-800">
+        <h1 className="text-lg font-semibold text-ink">
           {esEdicion ? 'Editar Canción' : 'Nueva Canción'}
         </h1>
       </header>
 
       <div className="flex-1 p-4 flex flex-col gap-4 max-w-lg mx-auto w-full">
         <div>
-          <label className="block text-sm font-medium text-gray-700 mb-1">Título *</label>
+          <label className="block text-sm font-medium text-ink mb-1">Título *</label>
           <input
-            className="w-full border border-gray-300 rounded-xl px-3 py-3 text-base"
+            className="w-full border border-line-strong rounded-xl px-3 py-3 text-base"
             placeholder="Nombre de la canción"
             value={titulo}
             onChange={e => setTitulo(e.target.value)}
@@ -129,9 +129,9 @@ export function CancionForm({ cancionExistente }: CancionFormProps) {
           />
         </div>
         <div>
-          <label className="block text-sm font-medium text-gray-700 mb-1">Autor</label>
+          <label className="block text-sm font-medium text-ink mb-1">Autor</label>
           <input
-            className="w-full border border-gray-300 rounded-xl px-3 py-3 text-base"
+            className="w-full border border-line-strong rounded-xl px-3 py-3 text-base"
             placeholder="Nombre del autor"
             value={autor}
             onChange={e => setAutor(e.target.value)}
@@ -139,9 +139,9 @@ export function CancionForm({ cancionExistente }: CancionFormProps) {
         </div>
 
         <div>
-          <label className="block text-sm font-medium text-gray-700 mb-1">Tonalidad</label>
+          <label className="block text-sm font-medium text-ink mb-1">Tonalidad</label>
           <select
-            className="w-full border border-gray-300 rounded-xl px-3 py-3 text-base bg-white"
+            className="w-full border border-line-strong rounded-xl px-3 py-3 text-base bg-surface"
             value={tonalidad}
             onChange={e => setTonalidad(e.target.value)}
           >
@@ -150,10 +150,10 @@ export function CancionForm({ cancionExistente }: CancionFormProps) {
           </select>
         </div>
         <div>
-          <label className="block text-sm font-medium text-gray-700 mb-1">Tempo (BPM)</label>
+          <label className="block text-sm font-medium text-ink mb-1">Tempo (BPM)</label>
           <input
             type="number"
-            className="w-full border border-gray-300 rounded-xl px-3 py-3 text-base"
+            className="w-full border border-line-strong rounded-xl px-3 py-3 text-base"
             placeholder="Ej: 120"
             value={tempo}
             onChange={e => setTempo(e.target.value)}
@@ -162,9 +162,9 @@ export function CancionForm({ cancionExistente }: CancionFormProps) {
           />
         </div>
         <div>
-          <label className="block text-sm font-medium text-gray-700 mb-1">Descripción</label>
+          <label className="block text-sm font-medium text-ink mb-1">Descripción</label>
           <textarea
-            className="w-full border border-gray-300 rounded-xl px-3 py-3 text-base leading-relaxed resize-none"
+            className="w-full border border-line-strong rounded-xl px-3 py-3 text-base leading-relaxed resize-none"
             rows={2}
             placeholder="Opcional. Se muestra en la lista cuando la canción no tiene autor."
             value={descripcion}
@@ -174,15 +174,15 @@ export function CancionForm({ cancionExistente }: CancionFormProps) {
 
         {!esEdicion && (
           seccionesIA?.length ? (
-            <div className="flex items-center justify-between gap-2 bg-emerald-50 rounded-xl px-3 py-2.5">
-              <span className="flex items-center gap-2 text-sm text-emerald-800">
+            <div className="flex items-center justify-between gap-2 bg-success-soft rounded-xl px-3 py-2.5">
+              <span className="flex items-center gap-2 text-sm text-success-ink">
                 <Check className="w-4 h-4 shrink-0" />
                 {seccionesIA.length} {seccionesIA.length === 1 ? 'sección lista' : 'secciones listas'} para guardar
               </span>
               <button
                 type="button"
                 onClick={() => setSeccionesIA(null)}
-                className="min-h-[44px] min-w-[44px] flex items-center justify-center text-emerald-700 hover:bg-emerald-100 rounded-lg"
+                className="min-h-[44px] min-w-[44px] flex items-center justify-center text-success-ink hover:bg-success-soft-strong rounded-lg"
                 aria-label="Quitar secciones generadas"
               >
                 <X className="w-4 h-4" />
@@ -192,7 +192,7 @@ export function CancionForm({ cancionExistente }: CancionFormProps) {
             <button
               type="button"
               onClick={() => setIaOpen(true)}
-              className="flex items-center justify-center gap-2.5 min-h-[44px] py-2 rounded-xl bg-brand-50 text-brand-800 font-medium text-sm hover:bg-brand-100 transition-colors"
+              className="flex items-center justify-center gap-2.5 min-h-[44px] py-2 rounded-xl bg-accent-soft text-accent-strong font-medium text-sm hover:bg-accent-soft-strong transition-colors"
             >
               <BotAsistente state={estadoBot} size={40} />
               Dividir letra con IA
@@ -201,7 +201,7 @@ export function CancionForm({ cancionExistente }: CancionFormProps) {
         )}
       </div>
 
-      <div className="sticky bottom-0 bg-white border-t border-gray-200 p-4"
+      <div className="sticky bottom-0 bg-surface border-t border-line p-4"
         style={{ paddingBottom: 'calc(1rem + env(safe-area-inset-bottom))' }}>
         <div className="max-w-lg mx-auto w-full flex flex-col gap-2">
           <TouchButton variant="primary" fullWidth onClick={handleSubmit} disabled={loading || !titulo.trim()}>

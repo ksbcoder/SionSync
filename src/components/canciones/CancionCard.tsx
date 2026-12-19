@@ -34,23 +34,23 @@ export function CancionCard({ cancion, onDelete }: CancionCardProps) {
   return (
     <SwipeableCard actions={actions}>
       <div
-        className="bg-white p-4 cursor-pointer active:bg-indigo-50 overflow-hidden flex items-center justify-between gap-2"
+        className="bg-surface p-4 cursor-pointer active:bg-accent-soft overflow-hidden flex items-center justify-between gap-2"
         onClick={() => navigate(`/cancion/${cancion.id}`)}
       >
         <div className="flex-1 min-w-0">
-          <h3 className="font-semibold text-lg text-gray-900 leading-tight wrap-break-word">{cancion.titulo}</h3>
+          <h3 className="font-semibold text-lg text-ink leading-tight wrap-break-word">{cancion.titulo}</h3>
           {cancion.autor ? (
-            <p className="mt-1 text-sm text-gray-500 wrap-break-word">{cancion.autor}</p>
+            <p className="mt-1 text-sm text-ink-muted wrap-break-word">{cancion.autor}</p>
           ) : (
-            cancion.descripcion && <p className="mt-1 text-sm text-gray-500 italic wrap-break-word line-clamp-2">{cancion.descripcion}</p>
+            cancion.descripcion && <p className="mt-1 text-sm text-ink-muted italic wrap-break-word line-clamp-2">{cancion.descripcion}</p>
           )}
         </div>
         {(cancion.tonalidad || cancion.tempo) && (
           <div className="flex items-center gap-2 shrink-0">
-            <span className="w-px h-8 bg-gray-200 self-center" aria-hidden="true" />
-            <div className="w-16 flex flex-col items-center justify-center gap-1 text-gray-500">
+            <span className="w-px h-8 bg-surface-3 self-center" aria-hidden="true" />
+            <div className="w-16 flex flex-col items-center justify-center gap-1 text-ink-muted">
               {cancion.tonalidad && (
-                <span className="bg-brand-100 text-brand-900 px-2 py-0.5 rounded-full text-xs font-medium">
+                <span className="bg-accent-soft text-accent-strong px-2 py-0.5 rounded-full text-xs font-medium">
                   {cancion.tonalidad}
                 </span>
               )}

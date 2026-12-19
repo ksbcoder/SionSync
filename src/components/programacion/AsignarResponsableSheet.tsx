@@ -119,9 +119,9 @@ export function AsignarResponsableSheet({ isOpen, onClose, programacion, fechaIn
     >
       <div className="flex flex-col gap-3">
         <div>
-          <label className="text-sm text-gray-500 block mb-1">Fecha de responsabilidad</label>
-          <div className="flex items-center gap-2 h-11 px-3 bg-gray-50 border border-gray-200 rounded-xl text-sm font-medium text-gray-700">
-            <Calendar className="w-4 h-4 text-brand-500 shrink-0" />
+          <label className="text-sm text-ink-muted block mb-1">Fecha de responsabilidad</label>
+          <div className="flex items-center gap-2 h-11 px-3 bg-surface-2 border border-line rounded-xl text-sm font-medium text-ink">
+            <Calendar className="w-4 h-4 text-accent shrink-0" />
             <span className="capitalize">{formatFecha(fechaInicial)}</span>
           </div>
         </div>
@@ -129,7 +129,7 @@ export function AsignarResponsableSheet({ isOpen, onClose, programacion, fechaIn
         {loading ? (
           <OrbeLoader text="Cargando..." />
         ) : usuarios.length === 0 ? (
-          <p className="text-sm text-gray-400 py-4 text-center">No hay usuarios activos</p>
+          <p className="text-sm text-ink-subtle py-4 text-center">No hay usuarios activos</p>
         ) : (
           <div className="flex flex-col gap-1 max-h-[50vh] overflow-y-auto">
             {usuarios.map(usuario => {
@@ -140,12 +140,12 @@ export function AsignarResponsableSheet({ isOpen, onClose, programacion, fechaIn
                   onClick={() => toggleUsuario(usuario.id)}
                   className={`w-full text-left p-3 rounded-xl transition-colors flex items-center justify-between ${
                     selected
-                      ? 'bg-brand-50 border-2 border-brand-300'
-                      : 'hover:bg-gray-50 border border-gray-200'
+                      ? 'bg-accent-soft border-2 border-accent'
+                      : 'hover:bg-surface-2 border border-line'
                   }`}
                 >
-                  <span className="text-sm font-medium text-gray-800">{usuario.display_name}</span>
-                  {selected && <Check className="w-5 h-5 text-brand-700" />}
+                  <span className="text-sm font-medium text-ink">{usuario.display_name}</span>
+                  {selected && <Check className="w-5 h-5 text-accent" />}
                 </button>
               );
             })}

@@ -37,31 +37,31 @@ export function Home() {
   ];
 
   return (
-    <div className="min-h-svh bg-app flex flex-col">
+    <div className="min-h-svh bg-canvas flex flex-col">
       <header className="px-6 pt-12 pb-8">
         <div className="flex items-center justify-between mb-1">
           <div className="flex items-center gap-3">
-            <Music2 className="w-7 h-7 text-brand-700" />
-            <h1 className="text-2xl font-bold text-brand-900">SionSync</h1>
+            <Music2 className="w-7 h-7 text-accent" />
+            <h1 className="text-2xl font-bold text-accent-strong">SionSync</h1>
           </div>
           <div className="flex items-center gap-1">
             <button
               onClick={() => setProfileOpen(true)}
-              className="min-h-[44px] min-w-[44px] flex items-center justify-center text-brand-700 hover:text-brand-900 transition-colors"
+              className="min-h-[44px] min-w-[44px] flex items-center justify-center text-accent hover:text-accent-strong transition-colors"
               title="Mi perfil"
             >
               <UserCircle className="w-5 h-5" />
             </button>
             <button
               onClick={signOut}
-              className="min-h-[44px] min-w-[44px] flex items-center justify-center text-brand-700 hover:text-brand-900 transition-colors"
+              className="min-h-[44px] min-w-[44px] flex items-center justify-center text-accent hover:text-accent-strong transition-colors"
               title="Cerrar sesión"
             >
               <LogOut className="w-4 h-4" />
             </button>
           </div>
         </div>
-        <p className="text-slate-500 text-sm pl-10">
+        <p className="text-ink-muted text-sm pl-10">
           Hola, {user?.user_metadata?.full_name || user?.email?.split('@')[0] || 'usuario'}
         </p>
       </header>
@@ -72,12 +72,12 @@ export function Home() {
             <OrbeLoader />
           </div>
         ) : isMiembroNuevo ? (
-          <div className="bg-white rounded-2xl border border-amber-200 p-6 flex flex-col items-center text-center gap-3">
-            <div className="w-14 h-14 rounded-full bg-amber-100 flex items-center justify-center">
-              <Clock className="w-7 h-7 text-amber-600" />
+          <div className="bg-surface rounded-2xl border border-warning-line p-6 flex flex-col items-center text-center gap-3">
+            <div className="w-14 h-14 rounded-full bg-warning-soft flex items-center justify-center">
+              <Clock className="w-7 h-7 text-warning-ink" />
             </div>
-            <h2 className="text-lg font-semibold text-slate-800">Cuenta pendiente de activación</h2>
-            <p className="text-sm text-slate-500 leading-relaxed">
+            <h2 className="text-lg font-semibold text-ink">Cuenta pendiente de activación</h2>
+            <p className="text-sm text-ink-muted leading-relaxed">
               Tu cuenta fue creada correctamente, pero aún no tiene un rol asignado.
               Pídele a un administrador que te promueva para acceder a los módulos de la aplicación.
             </p>
@@ -87,18 +87,18 @@ export function Home() {
             key={ruta}
             onClick={() => enabled && navigate(ruta)}
             disabled={!enabled}
-            className={`w-full text-left p-5 bg-white rounded-2xl border transition-all flex items-center gap-4
+            className={`w-full text-left p-5 bg-surface rounded-2xl border transition-all flex items-center gap-4
               ${enabled
-                ? 'border-brand-100 hover:border-brand-300 hover:shadow-xs active:scale-[0.98]'
-                : 'border-gray-100 opacity-50 cursor-not-allowed'
+                ? 'border-accent-line hover:border-accent hover:shadow-xs active:scale-[0.98]'
+                : 'border-line opacity-50 cursor-not-allowed'
               }`}
           >
-            <div className={`w-12 h-12 rounded-xl flex items-center justify-center shrink-0 ${enabled ? 'bg-brand-100' : 'bg-gray-100'}`}>
-              <Icon className={`w-6 h-6 ${enabled ? 'text-brand-700' : 'text-gray-400'}`} />
+            <div className={`w-12 h-12 rounded-xl flex items-center justify-center shrink-0 ${enabled ? 'bg-accent-soft' : 'bg-surface-2'}`}>
+              <Icon className={`w-6 h-6 ${enabled ? 'text-accent' : 'text-ink-subtle'}`} />
             </div>
             <div>
-              <p className="font-semibold text-slate-800">{label}</p>
-              <p className="text-sm text-slate-400 mt-0.5">{description}</p>
+              <p className="font-semibold text-ink">{label}</p>
+              <p className="text-sm text-ink-subtle mt-0.5">{description}</p>
             </div>
           </button>
         ))}
