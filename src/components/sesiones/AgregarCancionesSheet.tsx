@@ -89,7 +89,7 @@ export function AgregarCancionesSheet({ isOpen, onClose, sesionId, idsEnSesion, 
         <div className="relative">
           <Search className="absolute left-3 top-1/2 -translate-y-1/2 w-5 h-5 text-gray-400" />
           <input
-            className="w-full h-11 pl-10 pr-10 bg-gray-50 border border-gray-200 rounded-xl text-base focus:outline-none focus:ring-2 focus:ring-brand-300"
+            className="w-full h-11 pl-10 pr-10 bg-gray-50 border border-gray-200 rounded-xl text-base focus:outline-hidden focus:ring-2 focus:ring-brand-300"
             placeholder="Buscar en el catálogo..."
             value={query}
             onChange={e => setQuery(e.target.value)}
@@ -123,11 +123,11 @@ export function AgregarCancionesSheet({ isOpen, onClose, sesionId, idsEnSesion, 
                   }`}
                 >
                   <span className="flex-1 min-w-0">
-                    <span className="block text-sm font-medium text-gray-800 break-words">{cancion.titulo}</span>
+                    <span className="block text-sm font-medium text-gray-800 wrap-break-word">{cancion.titulo}</span>
                     {cancion.autor ? (
-                      <span className="block text-xs text-gray-400 break-words">{cancion.autor}</span>
+                      <span className="block text-xs text-gray-400 wrap-break-word">{cancion.autor}</span>
                     ) : (
-                      cancion.descripcion && <span className="block text-xs text-gray-400 italic break-words line-clamp-2">{cancion.descripcion}</span>
+                      cancion.descripcion && <span className="block text-xs text-gray-400 italic wrap-break-word line-clamp-2">{cancion.descripcion}</span>
                     )}
                   </span>
                   <span className="flex items-center gap-2 shrink-0">

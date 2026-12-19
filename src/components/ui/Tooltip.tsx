@@ -78,7 +78,7 @@ export function Tooltip({ content, children }: TooltipProps) {
             {/* Capa invisible: tocar fuera cierra la burbuja (solo móvil) */}
             {!isDesktop && (
               <div
-                className="fixed inset-0 z-[60]"
+                className="fixed inset-0 z-60"
                 onClick={(e) => {
                   e.stopPropagation();
                   setOpen(false);
@@ -87,7 +87,7 @@ export function Tooltip({ content, children }: TooltipProps) {
             )}
             <div
               role="tooltip"
-              className="fixed z-[61] rounded-lg bg-slate-900 px-3 py-2 text-xs leading-snug text-white shadow-lg ring-1 ring-white/10 animate-fade-in"
+              className="fixed z-61 rounded-lg bg-slate-900 px-3 py-2 text-xs leading-snug text-white shadow-lg ring-1 ring-white/10 animate-fade-in"
               style={{
                 top: coords.top,
                 left: coords.left,

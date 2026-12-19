@@ -42,7 +42,7 @@ export function RequireRole({
             <h1 className="text-3xl font-bold text-brand-900">SionSync</h1>
           </div>
 
-          <div className="bg-white rounded-2xl border border-amber-200 p-6 shadow-sm text-center">
+          <div className="bg-white rounded-2xl border border-amber-200 p-6 shadow-xs text-center">
             <div className="w-14 h-14 rounded-full bg-amber-100 flex items-center justify-center mx-auto mb-4">
               <ShieldAlert className="w-7 h-7 text-amber-600" />
             </div>

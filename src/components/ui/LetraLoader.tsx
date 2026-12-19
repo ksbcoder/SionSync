@@ -5,7 +5,7 @@ import { BotAsistente } from './BotAsistente';
 function Shimmer({ className = '' }: { className?: string }) {
   return (
     <div className={`relative overflow-hidden bg-brand-100/70 ${className}`}>
-      <div className="absolute inset-0 bg-gradient-to-r from-transparent via-white/80 to-transparent animate-shimmer" />
+      <div className="absolute inset-0 bg-linear-to-r from-transparent via-white/80 to-transparent animate-shimmer" />
     </div>
   );
 }
@@ -41,7 +41,7 @@ export function LetraLoader({ text = 'La IA está buscando la letra...' }: { tex
         <div key={b} className="border border-gray-100 rounded-xl p-3 flex flex-col gap-2.5">
           <Shimmer className="h-5 w-24 rounded-md" />
           {lineas.map((ancho, l) => (
-            <Shimmer key={l} className={`h-3 rounded ${ancho}`} />
+            <Shimmer key={l} className={`h-3 rounded-sm ${ancho}`} />
           ))}
         </div>
       ))}

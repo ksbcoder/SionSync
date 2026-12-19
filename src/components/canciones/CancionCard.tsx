@@ -38,11 +38,11 @@ export function CancionCard({ cancion, onDelete }: CancionCardProps) {
         onClick={() => navigate(`/cancion/${cancion.id}`)}
       >
         <div className="flex-1 min-w-0">
-          <h3 className="font-semibold text-lg text-gray-900 leading-tight break-words">{cancion.titulo}</h3>
+          <h3 className="font-semibold text-lg text-gray-900 leading-tight wrap-break-word">{cancion.titulo}</h3>
           {cancion.autor ? (
-            <p className="mt-1 text-sm text-gray-500 break-words">{cancion.autor}</p>
+            <p className="mt-1 text-sm text-gray-500 wrap-break-word">{cancion.autor}</p>
           ) : (
-            cancion.descripcion && <p className="mt-1 text-sm text-gray-500 italic break-words line-clamp-2">{cancion.descripcion}</p>
+            cancion.descripcion && <p className="mt-1 text-sm text-gray-500 italic wrap-break-word line-clamp-2">{cancion.descripcion}</p>
           )}
         </div>
         {(cancion.tonalidad || cancion.tempo) && (

@@ -146,7 +146,7 @@ export function TiposProgramacionList() {
                 onChange={e => setNuevoNombre(e.target.value)}
                 onKeyDown={e => e.key === 'Enter' && handleCrear()}
                 placeholder="Nombre del tipo"
-                className="flex-1 h-10 px-3 border border-gray-200 rounded-lg text-sm focus:outline-none focus:ring-2 focus:ring-brand-300"
+                className="flex-1 h-10 px-3 border border-gray-200 rounded-lg text-sm focus:outline-hidden focus:ring-2 focus:ring-brand-300"
               />
               <button
                 onClick={handleCrear}
@@ -182,7 +182,7 @@ export function TiposProgramacionList() {
                         value={editandoNombre}
                         onChange={e => setEditandoNombre(e.target.value)}
                         onKeyDown={e => e.key === 'Enter' && handleEditar()}
-                        className="flex-1 h-10 px-3 border border-gray-200 rounded-lg text-sm focus:outline-none focus:ring-2 focus:ring-brand-300"
+                        className="flex-1 h-10 px-3 border border-gray-200 rounded-lg text-sm focus:outline-hidden focus:ring-2 focus:ring-brand-300"
                       />
                       <button
                         onClick={handleEditar}
