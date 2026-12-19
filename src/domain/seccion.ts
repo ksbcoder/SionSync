@@ -22,6 +22,10 @@ export interface SeccionInsert {
   grupo_simultaneo?: string | null;
 }
 
+// Tope de la letra que se puede pegar en "Dividir letra con IA". Debe coincidir
+// con LARGO_MAXIMO_LETRA de supabase/functions/generar-letra/dividirLetra.ts.
+export const LARGO_MAXIMO_LETRA_IA = 6000;
+
 // Una sección tal como la propone la IA, antes de guardarla (sin id ni canción).
 export interface SeccionGenerada {
   tipo: TipoSeccion;

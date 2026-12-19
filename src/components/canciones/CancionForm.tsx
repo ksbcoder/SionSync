@@ -8,7 +8,7 @@ import { useSecciones } from '../../hooks/useSecciones';
 import { useToast } from '../../hooks/useToast';
 import { TouchButton } from '../ui/TouchButton';
 import { BotAsistente } from '../ui/BotAsistente';
-import { GenerarLetraSheet } from './GenerarLetraSheet';
+import { DividirLetraSheet } from './DividirLetraSheet';
 import { TONALIDADES, calcularSiguienteOrden } from '../../domain';
 import type { Cancion, SeccionGenerada } from '../../domain';
 
@@ -47,7 +47,7 @@ export function CancionForm({ cancionExistente }: CancionFormProps) {
   // Secciones propuestas por la IA, listas para guardarse al crear la canción.
   const [iaOpen, setIaOpen] = useState(false);
   const [seccionesIA, setSeccionesIA] = useState<SeccionGenerada[] | null>(null);
-  // El bot del botón espera tranquilo, trabaja mientras la IA busca la letra y
+  // El bot del botón espera tranquilo, trabaja mientras la IA divide la letra y
   // se duerme cuando termina.
   const [estadoBot, setEstadoBot] = useState<BotAvatarState>('default');
 
@@ -191,12 +191,11 @@ export function CancionForm({ cancionExistente }: CancionFormProps) {
           ) : (
             <button
               type="button"
-              onClick={() => { if (titulo.trim()) setIaOpen(true); }}
-              disabled={!titulo.trim()}
-              className="flex items-center justify-center gap-2.5 min-h-[44px] py-2 rounded-xl bg-brand-50 text-brand-800 font-medium text-sm hover:bg-brand-100 transition-colors disabled:opacity-40 disabled:cursor-not-allowed"
+              onClick={() => setIaOpen(true)}
+              className="flex items-center justify-center gap-2.5 min-h-[44px] py-2 rounded-xl bg-brand-50 text-brand-800 font-medium text-sm hover:bg-brand-100 transition-colors"
             >
               <BotAsistente state={estadoBot} size={40} />
-              Generar letra con IA
+              Dividir letra con IA
             </button>
           )
         )}
@@ -214,13 +213,11 @@ export function CancionForm({ cancionExistente }: CancionFormProps) {
         </div>
       </div>
 
-      <GenerarLetraSheet
+      <DividirLetraSheet
         isOpen={iaOpen}
         onClose={() => setIaOpen(false)}
-        titulo={titulo.trim()}
-        autor={autor.trim() || null}
         onAplicar={setSeccionesIA}
-        onBuscandoChange={buscando => setEstadoBot(buscando ? 'working' : 'sleeping')}
+        onProcesandoChange={procesando => setEstadoBot(procesando ? 'working' : 'sleeping')}
       />
     </div>
   );
