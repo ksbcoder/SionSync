@@ -12,18 +12,18 @@ interface BotAsistenteProps {
  * transición suave. Es decorativo (oculto para lectores de pantalla) porque
  * siempre va junto a un texto que dice qué está pasando.
  *
- * Se fija en tema claro: en `auto` seguiría el modo oscuro del sistema, y la
- * app no tiene modo oscuro.
+ * Se fija en tema oscuro, el único de la app (en `auto` seguiría el tema del
+ * sistema). El indigo brand-500 se ve mejor que el 600 sobre fondo oscuro.
  */
 export function BotAsistente({ state, size = 64 }: BotAsistenteProps) {
   return (
     <BotAvatar
       type="ghost"
       shading="smooth"
-      color="#4f46e5" // brand-600
+      color="#6366f1" // brand-500
       face="mouth"
       headphones
-      theme="light"
+      theme="dark"
       state={state}
       size={size}
       aria-hidden="true"

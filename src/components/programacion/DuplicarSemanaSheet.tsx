@@ -66,10 +66,10 @@ export function DuplicarSemanaSheet({
     <BottomSheet isOpen={isOpen} onClose={onClose} title="Duplicar semana">
       <div className="flex flex-col gap-4">
         {/* Resumen de la semana que se copia */}
-        <div className="rounded-xl border border-gray-200 bg-gray-50 p-3">
-          <p className="text-xs text-gray-400 uppercase tracking-wide mb-1">Semana que se copia</p>
-          <p className="text-sm font-medium text-gray-800 capitalize">{rangoSemana(semanaOrigenInicio)}</p>
-          <p className="text-xs text-gray-500 mt-1">
+        <div className="rounded-xl border border-line bg-surface-2 p-3">
+          <p className="text-xs text-ink-subtle uppercase tracking-wide mb-1">Semana que se copia</p>
+          <p className="text-sm font-medium text-ink capitalize">{rangoSemana(semanaOrigenInicio)}</p>
+          <p className="text-xs text-ink-muted mt-1">
             {sinAsignaciones
               ? 'No hay responsables asignados en esta semana'
               : `${cantidadAsignaciones} asignación${cantidadAsignaciones === 1 ? '' : 'es'} de responsables`}
@@ -78,33 +78,33 @@ export function DuplicarSemanaSheet({
 
         {/* Selector de la semana destino */}
         <div>
-          <p className="text-xs text-gray-400 uppercase tracking-wide mb-1">Copiar a la semana</p>
+          <p className="text-xs text-ink-subtle uppercase tracking-wide mb-1">Copiar a la semana</p>
           <div className="flex items-center gap-2">
             <button
               onClick={() => setDestinoInicio(d => sumarDias(d, -7))}
-              className="min-h-[44px] min-w-[44px] flex items-center justify-center text-gray-500 hover:bg-gray-100 rounded-xl"
+              className="min-h-[44px] min-w-[44px] flex items-center justify-center text-ink-muted hover:bg-surface-2 rounded-xl"
               aria-label="Semana anterior"
             >
               <ChevronLeft className="w-5 h-5" />
             </button>
-            <div className="flex-1 flex items-center justify-center gap-2 h-11 px-3 bg-brand-50 border border-brand-200 rounded-xl text-sm font-medium text-brand-800">
-              <CalendarRange className="w-4 h-4 text-brand-500 shrink-0" />
+            <div className="flex-1 flex items-center justify-center gap-2 h-11 px-3 bg-accent-soft border border-accent-line rounded-xl text-sm font-medium text-accent-strong">
+              <CalendarRange className="w-4 h-4 text-accent shrink-0" />
               <span className="capitalize text-center">{rangoSemana(destinoInicio)}</span>
             </div>
             <button
               onClick={() => setDestinoInicio(d => sumarDias(d, 7))}
-              className="min-h-[44px] min-w-[44px] flex items-center justify-center text-gray-500 hover:bg-gray-100 rounded-xl"
+              className="min-h-[44px] min-w-[44px] flex items-center justify-center text-ink-muted hover:bg-surface-2 rounded-xl"
               aria-label="Semana siguiente"
             >
               <ChevronRight className="w-5 h-5" />
             </button>
           </div>
           {esMismaSemana && (
-            <p className="text-xs text-warning mt-1.5">Elige una semana distinta a la que estás copiando.</p>
+            <p className="text-xs text-warning-ink mt-1.5">Elige una semana distinta a la que estás copiando.</p>
           )}
         </div>
 
-        <p className="text-xs text-gray-400">
+        <p className="text-xs text-ink-subtle">
           Se copian las personas asignadas conservando su día de la semana. No se reemplaza lo que ya
           haya en la semana destino: las asignaciones repetidas se omiten.
         </p>

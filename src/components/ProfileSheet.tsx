@@ -75,7 +75,7 @@ export function ProfileSheet({ isOpen, onClose }: ProfileSheetProps) {
     <BottomSheet isOpen={isOpen} onClose={onClose} title="Mi perfil">
         <div className="flex flex-col gap-4">
           <div>
-            <label className="text-xs text-slate-400 uppercase tracking-wide">Nombre</label>
+            <label className="text-xs text-ink-subtle uppercase tracking-wide">Nombre</label>
             {editing ? (
               <div className="flex items-start gap-2 mt-1">
                 <div className="flex-1">
@@ -84,37 +84,37 @@ export function ProfileSheet({ isOpen, onClose }: ProfileSheetProps) {
                     value={editValue}
                     onChange={e => setEditValue(e.target.value.slice(0, 50))}
                     maxLength={50}
-                    className="w-full border border-brand-300 rounded-lg px-3 py-2 text-sm focus:outline-hidden focus:ring-2 focus:ring-brand-500"
+                    className="w-full border border-accent rounded-lg px-3 py-2 text-sm focus:outline-hidden focus:ring-2 focus:ring-accent"
                     autoFocus
                     onKeyDown={e => {
                       if (e.key === 'Enter') handleSave();
                       if (e.key === 'Escape') handleCancel();
                     }}
                   />
-                  <p className={`text-xs mt-1 ${editValue.length >= 45 ? 'text-amber-500' : 'text-slate-400'}`}>
+                  <p className={`text-xs mt-1 ${editValue.length >= 45 ? 'text-warning-ink' : 'text-ink-subtle'}`}>
                     {editValue.length}/50
                   </p>
                 </div>
                 <button
                   onClick={handleSave}
                   disabled={saving || !editValue.trim()}
-                  className="min-h-[40px] min-w-[40px] flex items-center justify-center text-green-600 hover:bg-green-50 rounded-lg disabled:opacity-40"
+                  className="min-h-[40px] min-w-[40px] flex items-center justify-center text-success-ink hover:bg-success-soft rounded-lg disabled:opacity-40"
                 >
                   <Check className="w-5 h-5" />
                 </button>
                 <button
                   onClick={handleCancel}
-                  className="min-h-[40px] min-w-[40px] flex items-center justify-center text-slate-400 hover:bg-slate-50 rounded-lg"
+                  className="min-h-[40px] min-w-[40px] flex items-center justify-center text-ink-subtle hover:bg-surface-2 rounded-lg"
                 >
                   <X className="w-5 h-5" />
                 </button>
               </div>
             ) : (
               <div className="flex items-center justify-between mt-1">
-                <p className="text-sm text-slate-800 font-medium">{nombreMostrado}</p>
+                <p className="text-sm text-ink font-medium">{nombreMostrado}</p>
                 <button
                   onClick={handleEdit}
-                  className="min-h-[40px] min-w-[40px] flex items-center justify-center text-slate-400 hover:text-brand-700 hover:bg-brand-50 rounded-lg"
+                  className="min-h-[40px] min-w-[40px] flex items-center justify-center text-ink-subtle hover:text-accent hover:bg-accent-soft-strong rounded-lg"
                   title="Editar nombre"
                 >
                   <Pencil className="w-4 h-4" />
@@ -124,25 +124,25 @@ export function ProfileSheet({ isOpen, onClose }: ProfileSheetProps) {
           </div>
 
           <div>
-            <label className="text-xs text-slate-400 uppercase tracking-wide">Correo</label>
-            <p className="text-sm text-slate-800 mt-1">{user?.email ?? ''}</p>
+            <label className="text-xs text-ink-subtle uppercase tracking-wide">Correo</label>
+            <p className="text-sm text-ink mt-1">{user?.email ?? ''}</p>
           </div>
 
           <div>
-            <label className="text-xs text-slate-400 uppercase tracking-wide">Notificaciones</label>
+            <label className="text-xs text-ink-subtle uppercase tracking-wide">Notificaciones</label>
             {estado === 'no-soportado' ? (
-              <p className="text-sm text-slate-500 mt-1">
+              <p className="text-sm text-ink-muted mt-1">
                 Este navegador no permite notificaciones. En iPhone, agrega antes la app a la
                 pantalla de inicio.
               </p>
             ) : estado === 'denegado' ? (
-              <p className="text-sm text-slate-500 mt-1">
+              <p className="text-sm text-ink-muted mt-1">
                 Las notificaciones están bloqueadas. Actívalas desde los ajustes del navegador
                 para este sitio.
               </p>
             ) : (
               <div className="flex items-center justify-between gap-3 mt-1">
-                <p className="text-sm text-slate-600">
+                <p className="text-sm text-ink-muted">
                   {estado === 'activo'
                     ? 'Recibes recordatorios en este dispositivo.'
                     : 'Activa los recordatorios de tus responsabilidades.'}
@@ -152,7 +152,7 @@ export function ProfileSheet({ isOpen, onClose }: ProfileSheetProps) {
                   disabled={procesando || estado === 'cargando'}
                   className={`shrink-0 min-h-[40px] px-3 rounded-lg flex items-center gap-2 text-sm font-medium transition-colors disabled:opacity-50 ${
                     estado === 'activo'
-                      ? 'text-slate-600 hover:bg-slate-100 border border-slate-200'
+                      ? 'text-ink-muted hover:bg-surface-3 border border-line'
                       : 'text-white bg-brand-500 hover:bg-brand-600'
                   }`}
                 >

@@ -1,10 +1,10 @@
 // =====================================================================
 // SionSync — Edge Function: generar-letra
 // ---------------------------------------------------------------------
-// Recibe el título y (opcional) el autor de una canción y le pide a la IA
-// de Google (Gemini) que busque la letra en internet y la devuelva ya
-// partida en secciones (intro, verso, coro, puente...). NO inventa acordes:
-// solo letra y estructura.
+// "Dividir letra con IA": recibe la letra que pegó el usuario y le pide a la
+// IA de Google (Gemini) que la divida en secciones (intro, verso, coro,
+// puente...). La IA NO busca ni escribe letra: solo ordena la que recibe, y
+// el servidor descarta el resultado si cambió alguna palabra.
 //
 // La llama la app desde el navegador, así que:
 //   - Responde al "preflight" CORS (la pregunta previa del navegador).
@@ -12,11 +12,13 @@
 //   - La clave secreta de Gemini vive aquí en el servidor, nunca viaja al
 //     navegador. Se configura con: supabase secrets set GEMINI_API_KEY=...
 //
-// Cuerpo JSON esperado:  { "titulo": "Cuán grande es Él", "autor": "..." }
-// Respuesta:             { "encontrada": true, "secciones": [ { tipo, letra } ] }
+// Cuerpo JSON esperado:  { "letra": "Verso 1:\n..." }
+// Respuesta:             { "secciones": [ { tipo, letra } ] }
 // =====================================================================
 
 import { createClient } from 'npm:@supabase/supabase-js@2';
+import { mensajeErrorGemini } from './errorGemini.ts';
+import { LARGO_MAXIMO_LETRA, construirPrompt, lineasInventadas } from './dividirLetra.ts';
 
 // Tipos de sección que la app entiende (deben coincidir con TipoSeccion del front).
 const TIPOS_VALIDOS = ['verso', 'coro', 'pre-coro', 'puente', 'intro', 'outro', 'final', 'otro'] as const;
@@ -71,7 +73,11 @@ function extraerJSON(texto: string): unknown {
   return JSON.parse(limpio.slice(ini, fin + 1));
 }
 
-const MODELO = 'gemini-2.5-flash';
+// Modelo con cuota gratis. gemini-2.5-flash se retiró el 1-dic-2026 y en el plan
+// gratis los modelos nuevos no incluyen la búsqueda de Google; por eso la IA ya
+// no busca la letra, solo divide la que pega el usuario. Los modelos Gemini 3 y
+// más nuevos no aceptan "temperature", así que no se envía.
+const MODELO = 'gemini-3.5-flash-lite';
 
 Deno.serve(async (req) => {
   if (req.method === 'OPTIONS') return new Response('ok', { headers: CORS });
@@ -90,125 +96,71 @@ Deno.serve(async (req) => {
   if (!user) return json({ error: 'Sesión inválida o expirada.' }, 401);
 
   // 2) Leer entrada.
-  let body: { titulo?: string; autor?: string };
+  let body: { letra?: string };
   try {
     body = await req.json();
   } catch {
     return json({ error: 'Cuerpo de la petición inválido.' }, 400);
   }
-  const titulo = (body.titulo ?? '').trim();
-  const autor = (body.autor ?? '').trim();
-  if (!titulo) return json({ error: 'Falta el título de la canción.' }, 400);
+  const letra = String(body.letra ?? '').trim();
+  if (!letra) return json({ error: 'Pega la letra de la canción.' }, 400);
+  if (letra.length > LARGO_MAXIMO_LETRA) {
+    return json({ error: `La letra es muy larga: el máximo es ${LARGO_MAXIMO_LETRA} caracteres.` }, 400);
+  }
 
   const apiKey = Deno.env.get('GEMINI_API_KEY');
   if (!apiKey) return json({ error: 'Falta configurar GEMINI_API_KEY en el servidor.' }, 500);
 
-  // 3) Construir la instrucción para la IA.
-  const referencia = autor ? `"${titulo}" de ${autor}` : `"${titulo}"`;
-  const prompt = `Eres un asistente para músicos de iglesia. Busca en internet la letra completa
-de la canción cristiana ${referencia} y devuélvela partida en sus secciones.
-
-Reglas sobre el contenido:
-- Usa la letra REAL de la canción. No la inventes ni la completes con suposiciones.
-- Si no logras encontrarla con confianza, responde {"encontrada": false, "secciones": []}.
-- No incluyas acordes ni notas musicales, solo la letra.
-
-Reglas sobre las fuentes (muy importante):
-- USA SIEMPRE la herramienta de Búsqueda de Google para localizar y verificar la letra en
-  internet, AUNQUE creas conocerla de memoria. No respondas de memoria sin verificar.
-- Prioriza fuentes confiables y reconocidas: el sitio oficial del autor o ministerio,
-  el canal/descripción oficial en YouTube, y plataformas grandes de letras con buena reputación.
-- Contrasta la letra entre VARIAS fuentes y quédate con la versión en la que coincidan.
-- Evita foros, blogs personales, comentarios de usuarios y páginas poco conocidas o de baja
-  reputación; si solo aparece en sitios así, trátalo como "no encontrada".
-- Ante versiones distintas, prefiere la del autor/ministerio oficial.
-
-Reglas de segmentación (síguelas SIEMPRE igual para que el resultado sea consistente):
-- Cada sección tiene un "tipo" (uno de: intro, verso, pre-coro, coro, puente, outro, final, otro)
-  y una "letra" (el texto, con saltos de línea \\n entre renglones).
-- Una "estrofa" (bloque de versos separado por una línea en blanco en la letra original) =
-  EXACTAMENTE una sección. No juntes dos estrofas en una sola sección ni partas una estrofa en dos.
-- El coro va completo en su propia sección. Cada vez que el coro se repite en la canción,
-  inclúyelo de nuevo como una sección "coro" separada, en el orden real.
-- Respeta el orden real de principio a fin. No reordenes ni resumas.
-- Usa "intro"/"outro" solo si la letra original los marca explícitamente.
-
-Responde ÚNICAMENTE con un objeto JSON válido, sin texto adicional, con esta forma exacta:
-{"encontrada": true, "secciones": [{"tipo": "verso", "letra": "línea 1\\nlínea 2"}]}`;
-
-  // 4) Llamar a Gemini con búsqueda en Google activada (grounding).
-  const url = `https://generativelanguage.googleapis.com/v1beta/models/${MODELO}:generateContent?key=${apiKey}`;
+  // 3) Pedirle a Gemini que divida la letra (sin búsqueda en internet).
+  const url = `https://generativelanguage.googleapis.com/v1beta/models/${MODELO}:generateContent`;
   let respGemini: Response;
   try {
     respGemini = await fetch(url, {
       method: 'POST',
-      headers: { 'Content-Type': 'application/json' },
+      headers: { 'Content-Type': 'application/json', 'x-goog-api-key': apiKey },
       body: JSON.stringify({
-        contents: [{ role: 'user', parts: [{ text: prompt }] }],
-        tools: [{ google_search: {} }],
-        // Temperatura 0 = la IA elige siempre la opción más probable, sin azar,
-        // para que el mismo título devuelva prácticamente el mismo resultado.
-        generationConfig: { temperature: 0 },
+        contents: [{ role: 'user', parts: [{ text: construirPrompt(letra) }] }],
       }),
     });
   } catch {
-    return json({ error: 'No se pudo contactar con el servicio de IA.' }, 502);
+    return json({ error: 'No se pudo dividir la letra en este momento. Intenta de nuevo.' }, 502);
   }
 
   if (!respGemini.ok) {
     const detalle = await respGemini.text().catch(() => '');
     console.error('Gemini error', respGemini.status, detalle);
-    if (respGemini.status === 429) {
-      // "limit: 0" = el modelo no está habilitado para esta clave (Pro sin
-      // facturación en el proyecto de la clave), no es un límite por uso.
-      if (/limit:\s*0/i.test(detalle)) {
-        return json({
-          error: `El modelo "${MODELO}" no está habilitado para tu clave de API. ` +
-            'Suele pasar cuando la clave pertenece a un proyecto de Google sin facturación activa.',
-        }, 429);
-      }
-      return json({ error: 'Se alcanzó el límite de uso de la IA. Intenta más tarde.' }, 429);
-    }
-    return json({ error: 'La IA no pudo procesar la solicitud.' }, 502);
+    const { status, error } = mensajeErrorGemini(respGemini.status, detalle);
+    return json({ error }, status);
   }
 
-  // 5) Extraer el texto generado y convertirlo a nuestras secciones.
+  // 4) Convertir la respuesta en secciones.
   const data = await respGemini.json();
-  const candidato = data?.candidates?.[0];
   const texto: string =
-    candidato?.content?.parts?.map((p: { text?: string }) => p.text ?? '').join('') ?? '';
+    data?.candidates?.[0]?.content?.parts?.map((p: { text?: string }) => p.text ?? '').join('') ?? '';
 
-  // Fuentes REALES que la búsqueda de Google consultó (no las inventa el modelo).
-  // Vienen en groundingMetadata; según la versión, en groundingChunks o en
-  // groundingAttributions. Tomamos ambos y quitamos repetidas.
-  type Chunk = { web?: { uri?: string; title?: string } };
-  const meta = candidato?.groundingMetadata ?? {};
-  const chunks = [
-    ...((meta.groundingChunks ?? []) as Chunk[]),
-    ...((meta.groundingAttributions ?? []) as Chunk[]),
-  ];
-  const dominio = (uri: string): string => {
-    try { return new URL(uri).hostname.replace(/^www\./, ''); } catch { return uri; }
-  };
-  const fuentes = chunks
-    .map((c) => ({ titulo: c.web?.title || (c.web?.uri ? dominio(c.web.uri) : ''), uri: c.web?.uri ?? '' }))
-    .filter((f) => f.uri)
-    .filter((f, i, arr) => arr.findIndex((x) => x.uri === f.uri) === i);
-
-  let parsed: { encontrada?: boolean; secciones?: { tipo?: unknown; letra?: unknown }[] };
+  let parsed: { secciones?: { tipo?: unknown; letra?: unknown }[] };
   try {
     parsed = extraerJSON(texto) as typeof parsed;
   } catch {
-    return json({ error: 'La IA devolvió una respuesta que no se pudo leer. Intenta de nuevo.' }, 502);
+    return json({ error: 'No se pudo leer el resultado. Intenta de nuevo.' }, 502);
   }
 
   const secciones = (parsed.secciones ?? [])
     .map((s) => ({ tipo: normalizarTipo(s.tipo), letra: String(s.letra ?? '').trim() }))
     .filter((s) => s.letra.length > 0);
 
-  if (parsed.encontrada === false || secciones.length === 0) {
-    return json({ encontrada: false, secciones: [], fuentes: [] });
+  if (secciones.length === 0) {
+    return json({ error: 'No se pudo dividir la letra. Intenta de nuevo o agrégala a mano.' }, 502);
   }
 
-  return json({ encontrada: true, secciones, fuentes });
+  // 5) La IA no puede cambiar la letra: si agregó o cambió palabras, se descarta.
+  const inventadas = lineasInventadas(secciones, letra);
+  if (inventadas.length > 0) {
+    console.error('La IA cambió la letra', inventadas);
+    return json({
+      error: 'El resultado cambiaba palabras de tu letra, así que no se usó. Intenta de nuevo o divídela a mano.',
+    }, 502);
+  }
+
+  return json({ secciones });
 });

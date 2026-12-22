@@ -40,14 +40,14 @@ export function SeccionItem({
 
   return (
     <>
-      <div className={`bg-white rounded-xl border overflow-hidden ${companeras.length > 0 ? 'border-violet-300' : 'border-gray-200'}`}>
+      <div className={`bg-surface rounded-xl border overflow-hidden ${companeras.length > 0 ? 'border-violet-300' : 'border-line'}`}>
         <div className="p-4">
           <div className="flex items-center justify-between mb-3">
             <div className="flex items-center gap-1.5 flex-1 min-w-0">
               <SeccionBadge tipo={seccion.tipo} />
               {companeras.length > 0 && (
                 <Tooltip content={`Se canta a la vez con: ${companeras.join(', ')}`}>
-                  <span className="shrink-0 inline-flex items-center justify-center rounded-full bg-violet-100 text-violet-700 p-1">
+                  <span className="shrink-0 inline-flex items-center justify-center rounded-full bg-violet-500/15 text-violet-300 p-1">
                     <Users className="w-3.5 h-3.5" />
                   </span>
                 </Tooltip>
@@ -59,7 +59,7 @@ export function SeccionItem({
                   onClick={onMoveUp}
                   disabled={!canMoveUp}
                   title="Mover arriba"
-                  className="min-h-[44px] min-w-[36px] flex items-center justify-center text-gray-400 hover:text-gray-700 rounded-lg transition-colors disabled:opacity-30 disabled:pointer-events-none"
+                  className="min-h-[44px] min-w-[36px] flex items-center justify-center text-ink-subtle hover:text-ink rounded-lg transition-colors disabled:opacity-30 disabled:pointer-events-none"
                 >
                   <ChevronUp className="w-[18px] h-[18px]" />
                 </button>
@@ -67,20 +67,20 @@ export function SeccionItem({
                   onClick={onMoveDown}
                   disabled={!canMoveDown}
                   title="Mover abajo"
-                  className="min-h-[44px] min-w-[36px] flex items-center justify-center text-gray-400 hover:text-gray-700 rounded-lg transition-colors disabled:opacity-30 disabled:pointer-events-none"
+                  className="min-h-[44px] min-w-[36px] flex items-center justify-center text-ink-subtle hover:text-ink rounded-lg transition-colors disabled:opacity-30 disabled:pointer-events-none"
                 >
                   <ChevronDown className="w-[18px] h-[18px]" />
                 </button>
                 <button
                   onClick={() => { onDuplicate(); }}
                   title="Duplicar"
-                  className="min-h-[44px] min-w-[36px] flex items-center justify-center text-gray-400 hover:text-gray-700 rounded-lg transition-colors"
+                  className="min-h-[44px] min-w-[36px] flex items-center justify-center text-ink-subtle hover:text-ink rounded-lg transition-colors"
                 >
                   <Copy className="w-[18px] h-[18px]" />
                 </button>
                 <button
                   onClick={() => setMenuOpen(true)}
-                  className="min-h-[44px] min-w-[36px] flex items-center justify-center text-gray-400 hover:text-gray-700 rounded-lg transition-colors"
+                  className="min-h-[44px] min-w-[36px] flex items-center justify-center text-ink-subtle hover:text-ink rounded-lg transition-colors"
                 >
                   <MoreHorizontal className="w-[18px] h-[18px]" />
                 </button>
@@ -89,22 +89,22 @@ export function SeccionItem({
           </div>
           <LetraConAcordes letra={seccion.letra} />
           {seccion.descripcion && (
-            <p className="mt-3 text-sm text-gray-500 italic whitespace-pre-wrap">{seccion.descripcion}</p>
+            <p className="mt-3 text-sm text-ink-muted italic whitespace-pre-wrap">{seccion.descripcion}</p>
           )}
         </div>
       </div>
 
       <BottomSheet isOpen={menuOpen} onClose={() => setMenuOpen(false)} title="Opciones de sección">
         <div className="flex flex-col gap-1">
-          <button onClick={() => closeAndRun(() => setEditOpen(true))} className={`${menuItemBase} text-gray-700 hover:bg-gray-50`}>
-            <Pencil className="w-5 h-5 text-brand-500" />
+          <button onClick={() => closeAndRun(() => setEditOpen(true))} className={`${menuItemBase} text-ink hover:bg-surface-2`}>
+            <Pencil className="w-5 h-5 text-accent" />
             Editar sección
           </button>
-          <button onClick={() => closeAndRun(onSimultanea)} className={`${menuItemBase} text-gray-700 hover:bg-gray-50`}>
-            <Users className="w-5 h-5 text-violet-500" />
+          <button onClick={() => closeAndRun(onSimultanea)} className={`${menuItemBase} text-ink hover:bg-surface-2`}>
+            <Users className="w-5 h-5 text-violet-300" />
             Cantar al mismo tiempo
           </button>
-          <button onClick={() => closeAndRun(onDelete)} className={`${menuItemBase} text-red-500 hover:bg-red-50`}>
+          <button onClick={() => closeAndRun(onDelete)} className={`${menuItemBase} text-danger-ink hover:bg-danger-soft`}>
             <Trash2 className="w-5 h-5" />
             Eliminar
           </button>

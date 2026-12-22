@@ -5,7 +5,7 @@ export default defineConfig({
     // La lógica que probamos (fechas, cálculos) es pura y no toca el DOM,
     // así que 'node' basta y es más rápido que un entorno de navegador.
     environment: 'node',
-    include: ['src/**/*.{test,spec}.ts'],
+    include: ['src/**/*.{test,spec}.ts', 'supabase/functions/**/*.test.ts'],
     coverage: {
       provider: 'v8',
       include: ['src/domain/**/*.ts'],

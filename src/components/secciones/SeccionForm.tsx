@@ -86,9 +86,9 @@ export function SeccionForm({ seccion, onGuardar, onCancelar }: SeccionFormProps
   return (
     <div className="flex flex-col gap-4">
       <div>
-        <label className="block text-sm font-medium text-gray-700 mb-1">Tipo de sección</label>
+        <label className="block text-sm font-medium text-ink mb-1">Tipo de sección</label>
         <select
-          className="w-full border border-gray-300 rounded-xl px-3 py-3 text-base bg-white"
+          className="w-full border border-line-strong rounded-xl px-3 py-3 text-base bg-surface"
           value={tipo}
           onChange={e => setTipo(e.target.value as TipoSeccion)}
         >
@@ -99,10 +99,10 @@ export function SeccionForm({ seccion, onGuardar, onCancelar }: SeccionFormProps
       </div>
 
       <div>
-        <label className="block text-sm font-medium text-gray-700 mb-1">Letra</label>
+        <label className="block text-sm font-medium text-ink mb-1">Letra</label>
         <textarea
           ref={textareaRef}
-          className="w-full border border-gray-300 rounded-xl px-3 py-3 text-base leading-relaxed resize-none font-mono"
+          className="w-full border border-line-strong rounded-xl px-3 py-3 text-base leading-relaxed resize-none font-mono"
           rows={6}
           placeholder="Escribe la letra aquí..."
           value={letra}
@@ -113,7 +113,7 @@ export function SeccionForm({ seccion, onGuardar, onCancelar }: SeccionFormProps
         {insertando ? (
           <div className="flex gap-2 items-center mt-2">
             <input
-              className="flex-1 border border-gray-300 rounded-lg px-3 py-2 text-base font-mono focus:outline-hidden focus:border-chord-dark"
+              className="flex-1 border border-line-strong rounded-lg px-3 py-2 text-base font-mono focus:outline-hidden focus:border-chord-light"
               placeholder="Ej: Am"
               value={acordeNuevo}
               onChange={e => setAcordeNuevo(capitalizarAcorde(e.target.value))}
@@ -123,43 +123,43 @@ export function SeccionForm({ seccion, onGuardar, onCancelar }: SeccionFormProps
               }}
               autoFocus
             />
-            <button onClick={confirmarInsertar} className="min-h-[40px] min-w-[40px] flex items-center justify-center rounded-lg text-green-600 hover:bg-green-50">
+            <button onClick={confirmarInsertar} className="min-h-[40px] min-w-[40px] flex items-center justify-center rounded-lg text-success-ink hover:bg-success-soft">
               <Check className="w-5 h-5" />
             </button>
-            <button onClick={() => { setInsertando(false); setAcordeNuevo(''); }} className="min-h-[40px] min-w-[40px] flex items-center justify-center rounded-lg text-gray-400 hover:bg-gray-50">
+            <button onClick={() => { setInsertando(false); setAcordeNuevo(''); }} className="min-h-[40px] min-w-[40px] flex items-center justify-center rounded-lg text-ink-subtle hover:bg-surface-2">
               <X className="w-5 h-5" />
             </button>
           </div>
         ) : (
           <button
             onClick={() => setInsertando(true)}
-            className="mt-2 inline-flex items-center gap-1.5 min-h-[40px] px-3 text-sm font-medium text-chord-dark bg-chord-bg/60 border border-emerald-100 rounded-lg hover:bg-chord-bg"
+            className="mt-2 inline-flex items-center gap-1.5 min-h-[40px] px-3 text-sm font-medium text-success-ink bg-success-soft border border-success-ink/30 rounded-lg hover:bg-success-soft-strong"
           >
             <Plus className="w-4 h-4" />
             Acorde en el cursor
           </button>
         )}
-        <p className="mt-1.5 text-xs text-gray-400">
+        <p className="mt-1.5 text-xs text-ink-subtle">
           Pon el cursor donde suene el acorde (puede ser a mitad de palabra) y pulsa «Acorde en el cursor».
         </p>
       </div>
 
       {tieneAcordes(letra) && (
         <div>
-          <label className="block text-sm font-medium text-gray-700 mb-1">Vista previa</label>
-          <div className="border border-gray-200 rounded-xl px-3 pt-2 pb-3 bg-gray-50">
+          <label className="block text-sm font-medium text-ink mb-1">Vista previa</label>
+          <div className="border border-line rounded-xl px-3 pt-2 pb-3 bg-surface-2">
             <LetraConAcordes letra={letra} />
           </div>
         </div>
       )}
 
       {acordesActuales.length > 0 && (
-        <div className="border border-gray-200 rounded-xl p-3 flex flex-col gap-2">
+        <div className="border border-line rounded-xl p-3 flex flex-col gap-2">
           <div className="flex items-center justify-between">
-            <span className="text-sm font-medium text-gray-700">Cambiar todos los acordes</span>
+            <span className="text-sm font-medium text-ink">Cambiar todos los acordes</span>
             <button
               onClick={() => setSecuencia(acordesActuales.join(' '))}
-              className="inline-flex items-center gap-1 text-xs text-gray-500 hover:text-gray-800"
+              className="inline-flex items-center gap-1 text-xs text-ink-muted hover:text-ink"
               title="Traer los acordes actuales"
             >
               <RotateCcw className="w-3.5 h-3.5" />
@@ -168,14 +168,14 @@ export function SeccionForm({ seccion, onGuardar, onCancelar }: SeccionFormProps
           </div>
           <div className="flex flex-wrap gap-1.5">
             {acordesActuales.map((a, i) => (
-              <span key={i} className="inline-flex items-center px-2 py-0.5 rounded-md font-mono text-sm font-medium bg-chord-bg/50 text-chord-dark">
+              <span key={i} className="inline-flex items-center px-2 py-0.5 rounded-md font-mono text-sm font-medium bg-success-soft text-chord-light">
                 {a}
               </span>
             ))}
           </div>
           <div className="flex gap-2">
             <input
-              className="flex-1 border border-gray-300 rounded-lg px-3 py-2 text-base font-mono focus:outline-hidden focus:border-chord-dark"
+              className="flex-1 border border-line-strong rounded-lg px-3 py-2 text-base font-mono focus:outline-hidden focus:border-chord-light"
               placeholder="Ej: Do Re Mi Fa"
               value={secuencia}
               onChange={e => setSecuencia(capitalizarAcorde(e.target.value))}
@@ -183,21 +183,21 @@ export function SeccionForm({ seccion, onGuardar, onCancelar }: SeccionFormProps
             />
             <button
               onClick={aplicarCambioRapido}
-              className="min-h-[44px] px-4 text-sm font-medium text-gray-700 border border-gray-300 rounded-lg hover:bg-gray-50"
+              className="min-h-[44px] px-4 text-sm font-medium text-ink border border-line-strong rounded-lg hover:bg-surface-2"
             >
               Aplicar
             </button>
           </div>
-          <p className="text-xs text-gray-400">
+          <p className="text-xs text-ink-subtle">
             Reemplaza los acordes en orden, sin moverlos de sitio. Escribe la nueva lista separada por espacios.
           </p>
         </div>
       )}
 
       <div>
-        <label className="block text-sm font-medium text-gray-700 mb-1">Descripción</label>
+        <label className="block text-sm font-medium text-ink mb-1">Descripción</label>
         <textarea
-          className="w-full border border-gray-300 rounded-xl px-3 py-3 text-base leading-relaxed resize-none"
+          className="w-full border border-line-strong rounded-xl px-3 py-3 text-base leading-relaxed resize-none"
           rows={2}
           placeholder="Opcional. Aparece como una nota al final de la sección."
           value={descripcion}

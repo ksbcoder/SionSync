@@ -58,17 +58,17 @@ export function SeccionSimultaneaSheet({ isOpen, onClose, seccion, secciones, on
   return (
     <BottomSheet isOpen={isOpen} onClose={onClose} title="Cantar al mismo tiempo">
       <div className="flex flex-col gap-3">
-        <p className="text-sm text-gray-500">
+        <p className="text-sm text-ink-muted">
           Marca las secciones que se cantan a la vez que esta. Quedarán enlazadas como un grupo.
         </p>
 
-        <div className="flex items-center gap-2 rounded-xl bg-gray-50 px-3 py-2">
+        <div className="flex items-center gap-2 rounded-xl bg-surface-2 px-3 py-2">
           <SeccionBadge tipo={seccion.tipo} />
-          <span className="text-sm text-gray-500 truncate">{primeraLinea(seccion.letra)}</span>
+          <span className="text-sm text-ink-muted truncate">{primeraLinea(seccion.letra)}</span>
         </div>
 
         {otras.length === 0 ? (
-          <p className="text-sm text-gray-400 py-4 text-center">No hay otras secciones para enlazar.</p>
+          <p className="text-sm text-ink-subtle py-4 text-center">No hay otras secciones para enlazar.</p>
         ) : (
           <div className="flex flex-col gap-1 max-h-[45vh] overflow-y-auto">
             {otras.map(s => {
@@ -78,14 +78,14 @@ export function SeccionSimultaneaSheet({ isOpen, onClose, seccion, secciones, on
                   key={s.id}
                   onClick={() => toggle(s.id)}
                   className={`w-full text-left p-3 rounded-xl transition-colors flex items-center justify-between gap-2 ${
-                    selected ? 'bg-brand-50 border-2 border-brand-300' : 'hover:bg-gray-50 border border-gray-200'
+                    selected ? 'bg-accent-soft border-2 border-accent' : 'hover:bg-surface-2 border border-line'
                   }`}
                 >
                   <span className="min-w-0 flex items-center gap-2">
                     <SeccionBadge tipo={s.tipo} />
-                    <span className="text-sm text-gray-600 truncate">{primeraLinea(s.letra)}</span>
+                    <span className="text-sm text-ink-muted truncate">{primeraLinea(s.letra)}</span>
                   </span>
-                  {selected && <Check className="w-5 h-5 text-brand-700 shrink-0" />}
+                  {selected && <Check className="w-5 h-5 text-accent shrink-0" />}
                 </button>
               );
             })}

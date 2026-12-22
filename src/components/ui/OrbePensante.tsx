@@ -1,18 +1,19 @@
 import { ThinkingOrb, type OrbState, type ThinkingOrbProps } from 'thinking-orbs';
 
-export type TonoOrbe = 'sobre-claro' | 'sobre-indigo';
+export type TonoOrbe = 'sobre-oscuro' | 'sobre-indigo';
 
 // La librería da profundidad desvaneciendo los puntos lejanos hacia blanco
 // (tema `light`) o hacia negro (tema `dark`); no sabe desvanecerlos hacia otro
 // color de fondo.
-// - Sobre fondo claro: tinta indigo brand-900 que se aclara hacia blanco.
+// - Sobre el fondo oscuro de la app: tinta indigo claro (accent-strong) que se
+//   oscurece hacia negro, así los puntos lejanos se funden con el fondo.
 // - Sobre un botón indigo (brand-500): puntos blancos que se oscurecen hacia
 //   negro, y la mezcla `screen` del canvas convierte ese negro en el indigo del
 //   botón. Así los puntos lejanos se funden con el fondo en vez de verse grises.
-// El tema se fija a mano: en `auto` seguiría el modo oscuro del sistema, y la
-// app no tiene modo oscuro.
+// El tema se fija a mano: en `auto` seguiría el tema del sistema, y la app
+// siempre es oscura.
 const TONOS: Record<TonoOrbe, Pick<ThinkingOrbProps, 'theme' | 'color' | 'style'>> = {
-  'sobre-claro': { theme: 'light', color: '#312e81' },
+  'sobre-oscuro': { theme: 'dark', color: '#c7d2fe' },
   'sobre-indigo': { theme: 'dark', style: { mixBlendMode: 'screen' } }
 };
 
@@ -35,7 +36,7 @@ interface OrbePensanteProps {
 export function OrbePensante({
   state = 'breathing',
   size = 64,
-  tono = 'sobre-claro',
+  tono = 'sobre-oscuro',
   label
 }: OrbePensanteProps) {
   return <ThinkingOrb state={state} size={size} aria-label={label} {...TONOS[tono]} />;

@@ -36,20 +36,20 @@ export function TarjetaProgramacion({
 
   return (
     <SwipeableCard actions={swipeActions}>
-      <div className="bg-white">
-        <div className="flex items-center justify-between px-4 py-3 border-b border-gray-100">
+      <div className="bg-surface">
+        <div className="flex items-center justify-between px-4 py-3 border-b border-line">
           <div className="flex items-center gap-2">
             <span
               className="w-2 h-2 rounded-full"
               style={{ backgroundColor: prog.tipos_programacion?.color ?? '#6366f1' }}
             />
-            <h2 className="font-semibold text-gray-800">
+            <h2 className="font-semibold text-ink">
               {prog.tipos_programacion?.nombre ?? 'Programación'}
             </h2>
           </div>
           <button
             onClick={() => onAbrirMenu(prog)}
-            className="min-h-[36px] min-w-[36px] flex items-center justify-center text-gray-400 hover:bg-gray-100 rounded-lg transition-colors"
+            className="min-h-[36px] min-w-[36px] flex items-center justify-center text-ink-subtle hover:bg-surface-2 rounded-lg transition-colors"
             aria-label="Opciones de la programación"
           >
             <MoreHorizontal className="w-5 h-5" />
@@ -58,16 +58,16 @@ export function TarjetaProgramacion({
 
         <div className="px-4 py-3">
           {responsables.length === 0 ? (
-            <p className="text-sm text-gray-400 py-2">Sin responsables asignados</p>
+            <p className="text-sm text-ink-subtle py-2">Sin responsables asignados</p>
           ) : (
             <div className="flex flex-col gap-2">
               {responsables.map(resp => (
                 <div key={resp.id} className="flex items-center justify-between gap-2">
                   <div className="flex-1 min-w-0">
-                    <p className="text-sm font-medium text-gray-800 truncate">
+                    <p className="text-sm font-medium text-ink truncate">
                       {resp.profiles?.display_name ?? 'Usuario'}
                     </p>
-                    <p className="text-xs text-gray-400">
+                    <p className="text-xs text-ink-subtle">
                       Asignado por {resp.asignante?.display_name ?? '—'}
                     </p>
                   </div>
@@ -77,8 +77,8 @@ export function TarjetaProgramacion({
                         onClick={() => onToggleNotificado(resp)}
                         className={`min-h-[36px] min-w-[36px] flex items-center justify-center rounded-lg transition-colors ${
                           resp.notificado
-                            ? 'text-success bg-chord-bg/40'
-                            : 'text-warning bg-amber-50'
+                            ? 'text-success-ink bg-success-soft'
+                            : 'text-warning-ink bg-warning-soft'
                         }`}
                         title={resp.notificado ? 'Notificado' : 'Marcar como notificado'}
                       >
@@ -88,8 +88,8 @@ export function TarjetaProgramacion({
                       <span
                         className={`text-xs px-2 py-0.5 rounded-full flex items-center gap-1 ${
                           resp.notificado
-                            ? 'text-success bg-chord-bg/40'
-                            : 'text-warning bg-amber-50'
+                            ? 'text-success-ink bg-success-soft'
+                            : 'text-warning-ink bg-warning-soft'
                         }`}
                         title={resp.notificado ? 'Notificado' : 'Pendiente de notificar'}
                       >
@@ -100,7 +100,7 @@ export function TarjetaProgramacion({
                     {puedeEditar && (
                       <button
                         onClick={() => onEliminarResp(resp.id)}
-                        className="min-h-[36px] min-w-[36px] flex items-center justify-center text-gray-400 hover:text-red-600 hover:bg-red-50 rounded-lg transition-colors"
+                        className="min-h-[36px] min-w-[36px] flex items-center justify-center text-ink-subtle hover:text-danger-ink hover:bg-danger-soft rounded-lg transition-colors"
                         title="Quitar responsable"
                       >
                         <Trash2 className="w-4 h-4" />

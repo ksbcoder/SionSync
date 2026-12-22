@@ -22,7 +22,7 @@ export function NotificacionesGate({ children }: { children: ReactNode }) {
   // Esperamos a conocer el estado real de las notificaciones.
   if (estado === 'cargando') {
     return (
-      <div className="min-h-svh bg-app flex items-center justify-center">
+      <div className="min-h-svh bg-canvas flex items-center justify-center">
         <OrbeLoader />
       </div>
     );
@@ -44,21 +44,21 @@ export function NotificacionesGate({ children }: { children: ReactNode }) {
   };
 
   return (
-    <div className="min-h-svh bg-app flex flex-col items-center justify-center px-4">
+    <div className="min-h-svh bg-canvas flex flex-col items-center justify-center px-4">
       <div className="w-full max-w-sm">
         <div className="flex items-center gap-3 justify-center mb-8">
-          <Music2 className="w-8 h-8 text-brand-700" />
-          <h1 className="text-3xl font-bold text-brand-900">SionSync</h1>
+          <Music2 className="w-8 h-8 text-accent" />
+          <h1 className="text-3xl font-bold text-accent-strong">SionSync</h1>
         </div>
 
-        <div className="bg-white rounded-2xl border border-brand-100 p-6 shadow-xs text-center">
-          <div className="w-14 h-14 rounded-full bg-brand-100 flex items-center justify-center mx-auto mb-4">
-            <Bell className="w-7 h-7 text-brand-700" />
+        <div className="bg-surface rounded-2xl border border-accent-line p-6 shadow-xs text-center">
+          <div className="w-14 h-14 rounded-full bg-accent-soft flex items-center justify-center mx-auto mb-4">
+            <Bell className="w-7 h-7 text-accent" />
           </div>
-          <h2 className="text-lg font-semibold text-slate-800 mb-3">
+          <h2 className="text-lg font-semibold text-ink mb-3">
             Activa los recordatorios
           </h2>
-          <p className="text-sm text-slate-500 leading-relaxed mb-6">
+          <p className="text-sm text-ink-muted leading-relaxed mb-6">
             Te avisaremos en este dispositivo cuando te toque una responsabilidad,
             para que no se te pase. Puedes cambiarlo cuando quieras desde tu perfil.
           </p>
@@ -74,7 +74,7 @@ export function NotificacionesGate({ children }: { children: ReactNode }) {
           <button
             onClick={() => setPospuesto(true)}
             disabled={procesando}
-            className="w-full text-slate-400 hover:text-slate-600 py-2 text-sm transition-colors disabled:opacity-50"
+            className="w-full text-ink-subtle hover:text-ink-muted py-2 text-sm transition-colors disabled:opacity-50"
           >
             Ahora no
           </button>
