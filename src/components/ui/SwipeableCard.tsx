@@ -137,7 +137,12 @@ export function SwipeableCard({ children, actions, className = 'rounded-2xl' }: 
 
   return (
     <div ref={cardRef} className={`relative overflow-hidden ${className}`}>
-      <div className="absolute right-0 top-0 bottom-0 flex" style={{ width: panelWidth }}>
+      {/* Con la tarjeta cerrada, el panel de acciones se oculta: si no, su color
+          se asoma por el borde redondeado (se nota mucho sobre fondo oscuro). */}
+      <div
+        className="absolute right-0 top-0 bottom-0 flex"
+        style={{ width: panelWidth, visibility: offset === 0 && !animating ? 'hidden' : 'visible' }}
+      >
         {actions.map((action, i) => (
           <button
             key={i}

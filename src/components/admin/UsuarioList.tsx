@@ -83,12 +83,12 @@ export function UsuarioList() {
   };
 
   return (
-    <div className="min-h-svh bg-gray-50">
-      <header className="sticky top-0 bg-white border-b border-gray-200 flex items-center gap-2 px-4 py-3 z-10">
-        <button onClick={() => navigate('/administracion')} className="min-h-[44px] min-w-[44px] flex items-center justify-center text-gray-600 hover:bg-gray-100 rounded-xl">
+    <div className="min-h-svh bg-canvas">
+      <header className="sticky top-0 bg-surface border-b border-line flex items-center gap-2 px-4 py-3 z-10">
+        <button onClick={() => navigate('/administracion')} className="min-h-[44px] min-w-[44px] flex items-center justify-center text-ink-muted hover:bg-surface-2 rounded-xl">
           <ArrowLeft className="w-5 h-5" />
         </button>
-        <h1 className="text-lg font-semibold text-gray-800">Gestión de Usuarios</h1>
+        <h1 className="text-lg font-semibold text-ink">Gestión de Usuarios</h1>
       </header>
 
       <main className="px-4 py-4 max-w-2xl mx-auto">
@@ -104,14 +104,14 @@ export function UsuarioList() {
               return (
                 <div
                   key={usuario.id}
-                  className={`bg-white rounded-xl border p-4 ${usuario.active ? 'border-gray-200' : 'border-red-200 bg-red-50/30'}`}
+                  className={`bg-surface rounded-xl border p-4 ${usuario.active ? 'border-line' : 'border-danger-line bg-danger-soft'}`}
                 >
                   <div className="flex items-center justify-between gap-3">
                     <div className="flex-1 min-w-0">
                       <div className="flex items-center gap-2">
-                        <p className="font-medium text-gray-800 truncate">{usuario.display_name}</p>
+                        <p className="font-medium text-ink truncate">{usuario.display_name}</p>
                         {!usuario.active && (
-                          <span className="text-xs bg-red-100 text-red-700 px-2 py-0.5 rounded-full shrink-0">Inactivo</span>
+                          <span className="text-xs bg-danger-soft text-danger-ink px-2 py-0.5 rounded-full shrink-0">Inactivo</span>
                         )}
                       </div>
                       <span className={`inline-block mt-1 text-xs px-2 py-0.5 rounded-full font-medium ${rolInfo.color}`}>
@@ -123,7 +123,7 @@ export function UsuarioList() {
                       <div className="flex items-center gap-1 shrink-0">
                         <button
                           onClick={() => { setSelectedUser(usuario); setRoleSheetOpen(true); }}
-                          className="min-h-[40px] min-w-[40px] flex items-center justify-center text-gray-400 hover:text-brand-700 hover:bg-brand-50 rounded-lg transition-colors"
+                          className="min-h-[40px] min-w-[40px] flex items-center justify-center text-ink-subtle hover:text-accent hover:bg-accent-soft-strong rounded-lg transition-colors"
                           title="Cambiar rol"
                         >
                           <Shield className="w-5 h-5" />
@@ -132,8 +132,8 @@ export function UsuarioList() {
                           onClick={() => setConfirmToggle(usuario)}
                           className={`min-h-[40px] min-w-[40px] flex items-center justify-center rounded-lg transition-colors ${
                             usuario.active
-                              ? 'text-gray-400 hover:text-red-600 hover:bg-red-50'
-                              : 'text-gray-400 hover:text-green-600 hover:bg-green-50'
+                              ? 'text-ink-subtle hover:text-danger-ink hover:bg-danger-soft'
+                              : 'text-ink-subtle hover:text-success-ink hover:bg-success-soft'
                           }`}
                           title={usuario.active ? 'Desactivar' : 'Activar'}
                         >
@@ -143,7 +143,7 @@ export function UsuarioList() {
                     )}
 
                     {esMismo && (
-                      <span className="text-xs text-slate-400 italic shrink-0">Tú</span>
+                      <span className="text-xs text-ink-subtle italic shrink-0">Tú</span>
                     )}
                   </div>
                 </div>
@@ -168,15 +168,15 @@ export function UsuarioList() {
                 disabled={isCurrentRole}
                 className={`w-full text-left p-4 rounded-xl transition-colors ${
                   isCurrentRole
-                    ? 'bg-brand-50 border-2 border-brand-300'
-                    : 'hover:bg-gray-50 border border-gray-200'
+                    ? 'bg-accent-soft border-2 border-accent'
+                    : 'hover:bg-surface-2 border border-line'
                 }`}
               >
                 <div className="flex items-center gap-2">
-                  {isCurrentRole ? <ShieldCheck className="w-5 h-5 text-brand-700" /> : <ShieldX className="w-5 h-5 text-gray-300" />}
-                  <span className="font-medium text-gray-800">{info.label}</span>
+                  {isCurrentRole ? <ShieldCheck className="w-5 h-5 text-accent" /> : <ShieldX className="w-5 h-5 text-ink-subtle" />}
+                  <span className="font-medium text-ink">{info.label}</span>
                 </div>
-                <p className="text-xs text-gray-400 mt-1 ml-7">{info.description}</p>
+                <p className="text-xs text-ink-subtle mt-1 ml-7">{info.description}</p>
               </button>
             );
           })}

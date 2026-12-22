@@ -8,9 +8,9 @@ import { OrbePensante } from './OrbePensante';
  */
 export function OrbeLoader({ text }: { text?: string }) {
   return (
-    <div className="fixed inset-0 z-50 flex flex-col items-center justify-center gap-4 bg-gray-50">
+    <div className="fixed inset-0 z-50 flex flex-col items-center justify-center gap-4 bg-surface-2">
       <OrbePensante state="connecting" size={64} label={text ?? 'Cargando...'} />
-      {text && <p className="text-sm text-gray-400">{text}</p>}
+      {text && <p className="text-sm text-ink-subtle">{text}</p>}
     </div>
   );
 }

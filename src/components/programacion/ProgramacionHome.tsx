@@ -171,23 +171,23 @@ export function ProgramacionHome() {
   };
 
   return (
-    <div className="min-h-svh bg-gray-50">
-      <header className="sticky top-0 bg-white border-b border-gray-200 flex items-center gap-2 px-4 py-3 z-10">
-        <button onClick={() => navigate('/')} className="min-h-[44px] min-w-[44px] flex items-center justify-center text-gray-600 hover:bg-gray-100 rounded-xl">
+    <div className="min-h-svh bg-canvas">
+      <header className="sticky top-0 bg-surface border-b border-line flex items-center gap-2 px-4 py-3 z-10">
+        <button onClick={() => navigate('/')} className="min-h-[44px] min-w-[44px] flex items-center justify-center text-ink-muted hover:bg-surface-2 rounded-xl">
           <ArrowLeft className="w-5 h-5" />
         </button>
-        <h1 className="flex-1 text-lg font-semibold text-gray-800">Programación</h1>
+        <h1 className="flex-1 text-lg font-semibold text-ink">Programación</h1>
         {canGestionarProgramacion && (
-          <div className="flex items-center bg-gray-100 rounded-lg p-0.5 text-xs font-medium">
+          <div className="flex items-center bg-surface-2 rounded-lg p-0.5 text-xs font-medium">
             <button
               onClick={() => setVerInactivas(false)}
-              className={`px-3 py-1.5 rounded-md transition-colors ${!verInactivas ? 'bg-white text-brand-700 shadow-xs' : 'text-gray-500'}`}
+              className={`px-3 py-1.5 rounded-md transition-colors ${!verInactivas ? 'bg-surface-3 text-accent-strong shadow-xs' : 'text-ink-muted'}`}
             >
               Activas
             </button>
             <button
               onClick={() => setVerInactivas(true)}
-              className={`px-3 py-1.5 rounded-md transition-colors ${verInactivas ? 'bg-white text-brand-700 shadow-xs' : 'text-gray-500'}`}
+              className={`px-3 py-1.5 rounded-md transition-colors ${verInactivas ? 'bg-surface-3 text-accent-strong shadow-xs' : 'text-ink-muted'}`}
             >
               Inactivas
             </button>
@@ -207,7 +207,7 @@ export function ProgramacionHome() {
           <button
             onClick={() => setDuplicarOpen(true)}
             disabled={asignacionesActivasSemana === 0}
-            className="flex items-center gap-1.5 text-sm font-medium text-brand-700 hover:text-brand-800 disabled:text-gray-300 disabled:cursor-not-allowed"
+            className="flex items-center gap-1.5 text-sm font-medium text-accent hover:text-accent-strong disabled:text-ink-subtle disabled:cursor-not-allowed"
           >
             <Copy className="w-4 h-4" />
             Duplicar esta semana
@@ -219,14 +219,14 @@ export function ProgramacionHome() {
         {loading ? (
           <div className="flex flex-col gap-4" aria-busy="true" aria-label="Cargando programación">
             {[0, 1].map(i => (
-              <div key={i} className="bg-white rounded-2xl border border-gray-100 p-4 animate-pulse">
+              <div key={i} className="bg-surface rounded-2xl border border-line p-4 animate-pulse">
                 <div className="flex items-center gap-2 mb-4">
-                  <div className="w-2.5 h-2.5 rounded-full bg-gray-200" />
-                  <div className="h-4 w-28 bg-gray-200 rounded-sm" />
+                  <div className="w-2.5 h-2.5 rounded-full bg-surface-3" />
+                  <div className="h-4 w-28 bg-surface-3 rounded-sm" />
                 </div>
                 <div className="flex items-center justify-between">
-                  <div className="h-3 w-40 bg-gray-100 rounded-sm" />
-                  <div className="h-8 w-8 bg-gray-100 rounded-lg" />
+                  <div className="h-3 w-40 bg-surface-2 rounded-sm" />
+                  <div className="h-8 w-8 bg-surface-2 rounded-lg" />
                 </div>
               </div>
             ))}
@@ -282,26 +282,26 @@ export function ProgramacionHome() {
           {puedeEditar && menuProg?.activo && (
             <button
               onClick={() => { setAsignarPara(menuProg); setMenuProg(null); }}
-              className="w-full text-left p-4 rounded-xl hover:bg-gray-50 border border-gray-200 transition-colors flex items-center gap-3"
+              className="w-full text-left p-4 rounded-xl hover:bg-surface-2 border border-line transition-colors flex items-center gap-3"
             >
-              <UserPlus className="w-5 h-5 text-brand-700" />
+              <UserPlus className="w-5 h-5 text-accent" />
               <div>
-                <p className="font-medium text-gray-800">Asignar responsable</p>
-                <p className="text-xs text-gray-400 mt-0.5">Agregar personas para el {formatFecha(fecha)}</p>
+                <p className="font-medium text-ink">Asignar responsable</p>
+                <p className="text-xs text-ink-subtle mt-0.5">Agregar personas para el {formatFecha(fecha)}</p>
               </div>
             </button>
           )}
           {puedeEditar && (
             <button
               onClick={() => { if (menuProg) handleToggleActivo(menuProg); }}
-              className="w-full text-left p-4 rounded-xl hover:bg-gray-50 border border-gray-200 transition-colors flex items-center gap-3"
+              className="w-full text-left p-4 rounded-xl hover:bg-surface-2 border border-line transition-colors flex items-center gap-3"
             >
-              <Power className={`w-5 h-5 ${menuProg?.activo ? 'text-warning' : 'text-success'}`} />
+              <Power className={`w-5 h-5 ${menuProg?.activo ? 'text-warning-ink' : 'text-success-ink'}`} />
               <div>
-                <p className="font-medium text-gray-800">
+                <p className="font-medium text-ink">
                   {menuProg?.activo ? 'Desactivar programación' : 'Reactivar programación'}
                 </p>
-                <p className="text-xs text-gray-400 mt-0.5">
+                <p className="text-xs text-ink-subtle mt-0.5">
                   {menuProg?.activo ? 'No se mostrará en la vista principal' : 'Volverá a aparecer en la vista de activas'}
                 </p>
               </div>
@@ -309,23 +309,23 @@ export function ProgramacionHome() {
           )}
           <button
             onClick={() => { if (menuProg) abrirDetalles(menuProg); }}
-            className="w-full text-left p-4 rounded-xl hover:bg-gray-50 border border-gray-200 transition-colors flex items-center gap-3"
+            className="w-full text-left p-4 rounded-xl hover:bg-surface-2 border border-line transition-colors flex items-center gap-3"
           >
-            <Info className="w-5 h-5 text-stage-muted" />
+            <Info className="w-5 h-5 text-ink-subtle" />
             <div>
-              <p className="font-medium text-gray-800">Detalles</p>
-              <p className="text-xs text-gray-400 mt-0.5">Ver quién creó y modificó</p>
+              <p className="font-medium text-ink">Detalles</p>
+              <p className="text-xs text-ink-subtle mt-0.5">Ver quién creó y modificó</p>
             </div>
           </button>
           {puedeEditar && (
             <button
               onClick={() => { if (menuProg) solicitarEliminarProg(menuProg); }}
-              className="w-full text-left p-4 rounded-xl hover:bg-red-50 border border-red-100 transition-colors flex items-center gap-3"
+              className="w-full text-left p-4 rounded-xl hover:bg-danger-soft border border-danger-line transition-colors flex items-center gap-3"
             >
-              <Trash2 className="w-5 h-5 text-danger" />
+              <Trash2 className="w-5 h-5 text-danger-ink" />
               <div>
-                <p className="font-medium text-danger">Eliminar programación</p>
-                <p className="text-xs text-gray-400 mt-0.5">Solo si no tiene responsables asignados</p>
+                <p className="font-medium text-danger-ink">Eliminar programación</p>
+                <p className="text-xs text-ink-subtle mt-0.5">Solo si no tiene responsables asignados</p>
               </div>
             </button>
           )}
@@ -340,28 +340,28 @@ export function ProgramacionHome() {
       >
         <div className="flex flex-col gap-4 text-sm">
           <div>
-            <p className="text-gray-400 text-xs uppercase tracking-wide mb-1">Tipo</p>
-            <p className="text-gray-800 font-medium">{detallesProg?.tipos_programacion?.nombre ?? '—'}</p>
+            <p className="text-ink-subtle text-xs uppercase tracking-wide mb-1">Tipo</p>
+            <p className="text-ink font-medium">{detallesProg?.tipos_programacion?.nombre ?? '—'}</p>
           </div>
           <div>
-            <p className="text-gray-400 text-xs uppercase tracking-wide mb-1">Creado por</p>
-            <p className="text-gray-800 font-medium">{creadorNombre ?? 'Cargando...'}</p>
+            <p className="text-ink-subtle text-xs uppercase tracking-wide mb-1">Creado por</p>
+            <p className="text-ink font-medium">{creadorNombre ?? 'Cargando...'}</p>
           </div>
           <div>
-            <p className="text-gray-400 text-xs uppercase tracking-wide mb-1">Fecha de creación</p>
-            <p className="text-gray-800 font-medium">
+            <p className="text-ink-subtle text-xs uppercase tracking-wide mb-1">Fecha de creación</p>
+            <p className="text-ink font-medium">
               {detallesProg?.created_at ? new Date(detallesProg.created_at).toLocaleDateString('es-CO', { year: 'numeric', month: 'long', day: 'numeric', hour: '2-digit', minute: '2-digit' }) : '—'}
             </p>
           </div>
           <div>
-            <p className="text-gray-400 text-xs uppercase tracking-wide mb-1">Última modificación</p>
-            <p className="text-gray-800 font-medium">
+            <p className="text-ink-subtle text-xs uppercase tracking-wide mb-1">Última modificación</p>
+            <p className="text-ink font-medium">
               {detallesProg?.updated_at ? new Date(detallesProg.updated_at).toLocaleDateString('es-CO', { year: 'numeric', month: 'long', day: 'numeric', hour: '2-digit', minute: '2-digit' }) : '—'}
             </p>
           </div>
           <div>
-            <p className="text-gray-400 text-xs uppercase tracking-wide mb-1">Modificado por</p>
-            <p className="text-gray-800 font-medium">{modificadorNombre ?? 'Cargando...'}</p>
+            <p className="text-ink-subtle text-xs uppercase tracking-wide mb-1">Modificado por</p>
+            <p className="text-ink font-medium">{modificadorNombre ?? 'Cargando...'}</p>
           </div>
         </div>
       </BottomSheet>

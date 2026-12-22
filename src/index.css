@@ -13,25 +13,42 @@
   --color-success: #059669;
   --color-warning: #f59e0b;
   --color-danger: #dc2626;
-  --color-app: #f8faff;
 
-  --color-chord-dark: #059669;
+  /* Tema oscuro (el único de la app). Colores con nombre por su función, no por
+     su tono: si algún día vuelve el tema claro, basta con otro bloque de valores.
+     Todos los textos (ink, accent, *-ink) superan 4,5:1 de contraste sobre
+     canvas, surface, surface-2 y surface-3. */
+  --color-canvas: #0b1020; /* fondo de las pantallas */
+  --color-surface: #131a2c; /* tarjetas, hojas, encabezados */
+  --color-surface-2: #1b2338; /* campos, chips, fondos sutiles */
+  --color-surface-3: #252e47; /* presionado / hover sobre surface-2 */
+  --color-line: #2a3352; /* bordes y divisores */
+  --color-line-strong: #4a5680; /* bordes de campos y controles */
+  --color-ink: #e8ebf7; /* texto principal */
+  --color-ink-muted: #b0b7cf; /* texto secundario */
+  --color-ink-subtle: #8c95b3; /* texto terciario, placeholders, íconos suaves */
+  --color-accent: #a5b4fc; /* enlaces y acentos indigo sobre fondo oscuro */
+  --color-accent-strong: #c7d2fe; /* títulos y textos indigo destacados */
+  --color-accent-soft: rgb(99 102 241 / 0.16); /* fondo indigo suave */
+  --color-accent-soft-strong: rgb(99 102 241 / 0.28); /* fondo indigo suave al presionar */
+  --color-accent-line: rgb(129 140 248 / 0.35); /* borde indigo suave */
+  --color-danger-ink: #fca5a5;
+  --color-danger-soft: rgb(239 68 68 / 0.14);
+  --color-danger-line: rgb(239 68 68 / 0.38);
+  --color-success-ink: #6ee7b7;
+  --color-success-soft: rgb(16 185 129 / 0.14);
+  --color-success-soft-strong: rgb(16 185 129 / 0.24);
+  --color-warning-ink: #fcd34d;
+  --color-warning-soft: rgb(245 158 11 / 0.14);
+  --color-warning-line: rgb(245 158 11 / 0.38);
+
   --color-chord-light: #34d399;
-  --color-chord-bg: #a7f3d0;
 
   --color-stage-bg: #1e293b;
   --color-stage-card: #334155;
   --color-stage-text: #e2e8f0;
   --color-stage-muted: #64748b;
 
-  --color-section-verso: #c7d2fe;
-  --color-section-coro: #fde68a;
-  --color-section-precoro: #fbcfe8;
-  --color-section-puente: #d9f99d;
-  --color-section-intro: #a7f3d0;
-  --color-section-outro: #fed7aa;
-  --color-section-final: #e9d5ff;
-  --color-section-otro: #f1f5f9;
 
   --animate-slide-up: slide-up 0.3s ease-out;
   --animate-slide-down: slide-down 0.3s ease-out;
@@ -88,7 +105,7 @@
   ::before,
   ::backdrop,
   ::file-selector-button {
-    border-color: var(--color-gray-200, currentcolor);
+    border-color: var(--color-line, currentcolor);
   }
 }
 
@@ -106,12 +123,12 @@
 /*
   En Tailwind CSS v4 el texto de ayuda de los campos (placeholder) toma el color
   del texto al 50 %, que con texto negro se ve casi como texto escrito.
-  Conservamos el gris claro de v3.
+  Usamos el gris tenue del tema, que se distingue del texto escrito.
 */
 @layer base {
   input::placeholder,
   textarea::placeholder {
-    color: var(--color-gray-400);
+    color: var(--color-ink-subtle);
   }
 }
 
@@ -129,12 +146,19 @@
     box-sizing: border-box;
   }
 
+  /* Los controles nativos (selects, barras de desplazamiento, calendario) se
+     dibujan en su versión oscura. */
+  :root {
+    color-scheme: dark;
+  }
+
   body {
     margin: 0;
     font-size: 16px;
     -webkit-font-smoothing: antialiased;
     -moz-osx-font-smoothing: grayscale;
-    background-color: var(--color-app);
+    background-color: var(--color-canvas);
+    color: var(--color-ink);
   }
 
   #root {
@@ -143,6 +167,14 @@
 
   input, textarea, select {
     font-size: 16px; /* evita auto-zoom en iOS */
+  }
+
+  /* Campos de texto: fondo un poco más claro que la pantalla, para que se vean
+     como campos aunque el borde sea sutil. Una clase bg-* en el campo lo cambia. */
+  input:not([type='checkbox']):not([type='radio']):not([type='range']):not([type='color']),
+  textarea,
+  select {
+    background-color: var(--color-surface-2);
   }
 }
 
@@ -153,38 +185,34 @@
   en @layer, el botón de cerrar y la franja de la derecha vuelven al estilo por
   defecto de Sonner.
 */
-/* Tema propio de Sonner con la paleta indigo de la app.
-   Usamos las variables del propio Sonner para que el estilo gane sin pelear
-   por especificidad. Fondo blanco, borde y texto indigo, esquinas redondeadas
-   como las cards de la app. */
-[data-sonner-toaster] {
-  --normal-bg: #ffffff;
-  --normal-border: #c7d2fe; /* brand-200 */
-  --normal-text: #312e81;   /* brand-900 */
+/* Tema propio de Sonner en oscuro, con la paleta de la app. Sonner pone sus
+   propias variables en [data-sonner-toaster][data-sonner-theme] y las inyecta
+   después de nuestro CSS; el "html" delante suma especificidad para ganarles
+   sin depender del orden. */
+html [data-sonner-toaster][data-sonner-theme] {
+  --normal-bg: var(--color-surface-2);
+  --normal-border: var(--color-line-strong);
+  --normal-text: var(--color-ink);
   --border-radius: 14px;
 }
 
-/* Importante: Sonner inyecta su CSS en tiempo de ejecución y puede ir después
-   del nuestro en la cascada. Para ganarle sin depender del orden, prefijamos
-   todas estas reglas con [data-sonner-toaster], que añade un atributo más de
-   especificidad sobre los selectores propios de Sonner. */
 /* El padding de Sonner vive en [data-sonner-toast][data-styled='true'], que es
    más específico; igualamos ese nivel para reservar la franja del botón. */
 [data-sonner-toaster] [data-sonner-toast][data-styled='true'] {
-  box-shadow: 0 6px 20px rgba(49, 46, 129, 0.12); /* sombra teñida de indigo */
+  box-shadow: 0 8px 24px rgba(0, 0, 0, 0.45);
   /* Reservamos una franja fija a la derecha para el botón de cerrar, así el
      texto ocupa ~80% y no queda pegado al botón ni al divisor. */
   padding-right: 48px;
 }
 
-[data-sonner-toaster] [data-sonner-toast] [data-title] {
+html [data-sonner-toaster] [data-sonner-toast] [data-title] {
   font-weight: 600;
 }
 
 /* El acento de color va en el ícono, según el tipo de aviso. */
-[data-sonner-toaster] [data-sonner-toast][data-type='success'] [data-icon] { color: #059669; } /* success */
-[data-sonner-toaster] [data-sonner-toast][data-type='error']   [data-icon] { color: #dc2626; } /* danger */
-[data-sonner-toaster] [data-sonner-toast][data-type='info']    [data-icon] { color: #6366f1; } /* brand-500 */
+[data-sonner-toaster] [data-sonner-toast][data-type='success'] [data-icon] { color: var(--color-success-ink); }
+[data-sonner-toaster] [data-sonner-toast][data-type='error']   [data-icon] { color: var(--color-danger-ink); }
+[data-sonner-toaster] [data-sonner-toast][data-type='info']    [data-icon] { color: var(--color-accent); }
 
 /* Botón de cerrar: por defecto Sonner lo pone arriba-izquierda con una regla
    [dir='ltr'] de alta especificidad. Lo movemos a la derecha, centrado
@@ -198,7 +226,7 @@
   height: 24px;
   background: transparent;
   border: none;
-  color: #4338ca;        /* brand-700 */
+  color: var(--color-accent);
 }
 
 /* Línea divisoria sutil a la izquierda del botón: marca la franja del botón
@@ -212,11 +240,11 @@
   transform: translateY(-50%);
   width: 1px;
   height: 26px;
-  background: #e0e7ff;   /* brand-100 */
+  background: var(--color-line-strong);
 }
 
 [data-sonner-toaster] [data-sonner-toast][data-styled='true']:hover [data-close-button]:hover {
-  background: #e0e7ff;   /* brand-100 */
+  background: var(--color-surface-3);
   border: none;
 }
 

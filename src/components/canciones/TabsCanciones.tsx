@@ -4,11 +4,11 @@ import { useNavigate } from 'react-router-dom';
 export function TabsCanciones({ activa }: { activa: 'catalogo' | 'sesiones' }) {
   const navigate = useNavigate();
   const base = 'flex-1 px-3 py-1.5 rounded-md transition-colors text-center';
-  const activo = 'bg-white text-brand-700 shadow-xs';
-  const inactivo = 'text-gray-500';
+  const activo = 'bg-surface-3 text-accent-strong shadow-xs';
+  const inactivo = 'text-ink-muted';
 
   return (
-    <div className="flex items-center bg-gray-100 rounded-lg p-0.5 text-sm font-medium max-w-2xl mx-auto">
+    <div className="flex items-center bg-surface-2 rounded-lg p-0.5 text-sm font-medium max-w-2xl mx-auto">
       <button
         onClick={() => navigate('/canciones')}
         className={`${base} ${activa === 'catalogo' ? activo : inactivo}`}

@@ -15,7 +15,7 @@ export function ConsentGate({ children }: { children: ReactNode }) {
 
   if (loading) {
     return (
-      <div className="min-h-svh bg-app flex items-center justify-center">
+      <div className="min-h-svh bg-canvas flex items-center justify-center">
         <OrbeLoader />
       </div>
     );
@@ -40,32 +40,32 @@ export function ConsentGate({ children }: { children: ReactNode }) {
   };
 
   return (
-    <div className="min-h-svh bg-app flex flex-col items-center justify-center px-4">
+    <div className="min-h-svh bg-canvas flex flex-col items-center justify-center px-4">
       <div className="w-full max-w-sm">
         <div className="flex items-center gap-3 justify-center mb-8">
-          <Music2 className="w-8 h-8 text-brand-700" />
-          <h1 className="text-3xl font-bold text-brand-900">SionSync</h1>
+          <Music2 className="w-8 h-8 text-accent" />
+          <h1 className="text-3xl font-bold text-accent-strong">SionSync</h1>
         </div>
 
-        <div className="bg-white rounded-2xl border border-brand-100 p-6 shadow-xs">
-          <h2 className="text-lg font-semibold text-slate-800 mb-3 text-center">
+        <div className="bg-surface rounded-2xl border border-accent-line p-6 shadow-xs">
+          <h2 className="text-lg font-semibold text-ink mb-3 text-center">
             Política de Tratamiento de Datos
           </h2>
 
-          <p className="text-sm text-slate-500 mb-5 text-center leading-relaxed">
+          <p className="text-sm text-ink-muted mb-5 text-center leading-relaxed">
             Para continuar usando SionSync, necesitamos que leas y aceptes nuestra
             política de tratamiento de datos personales.
           </p>
 
           {error && (
-            <div className="bg-red-50 text-red-700 text-sm px-4 py-2 rounded-xl mb-4">
+            <div className="bg-danger-soft text-danger-ink text-sm px-4 py-2 rounded-xl mb-4">
               {error}
             </div>
           )}
 
           <button
             onClick={() => setShowPolitica(true)}
-            className="w-full border border-brand-200 text-brand-700 py-3 rounded-xl font-medium hover:bg-brand-50 transition-colors text-sm mb-3"
+            className="w-full border border-accent-line text-accent py-3 rounded-xl font-medium hover:bg-accent-soft-strong transition-colors text-sm mb-3"
           >
             Leer política completa
           </button>
@@ -80,7 +80,7 @@ export function ConsentGate({ children }: { children: ReactNode }) {
 
           <button
             onClick={signOut}
-            className="w-full text-slate-400 hover:text-slate-600 py-2 mt-3 text-sm transition-colors"
+            className="w-full text-ink-subtle hover:text-ink-muted py-2 mt-3 text-sm transition-colors"
           >
             Cerrar sesión
           </button>

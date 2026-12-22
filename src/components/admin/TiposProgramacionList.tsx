@@ -23,7 +23,7 @@ function SelectorColor({ value, onChange }: SelectorColorProps) {
             key={color}
             type="button"
             onClick={() => onChange(color)}
-            className={`w-7 h-7 rounded-full transition-transform ${seleccionado ? 'ring-2 ring-offset-2 ring-gray-400 scale-110' : 'hover:scale-110'}`}
+            className={`w-7 h-7 rounded-full transition-transform ${seleccionado ? 'ring-2 ring-offset-2 ring-ink-muted scale-110' : 'hover:scale-110'}`}
             style={{ backgroundColor: color }}
             aria-label={`Color ${color}`}
           />
@@ -127,18 +127,18 @@ export function TiposProgramacionList() {
   const fabOculto = creando || !!editandoId;
 
   return (
-    <div className="min-h-svh bg-gray-50">
-      <header className="sticky top-0 bg-white border-b border-gray-200 flex items-center gap-2 px-4 py-3 z-10">
-        <button onClick={() => navigate('/administracion')} className="min-h-[44px] min-w-[44px] flex items-center justify-center text-gray-600 hover:bg-gray-100 rounded-xl">
+    <div className="min-h-svh bg-canvas">
+      <header className="sticky top-0 bg-surface border-b border-line flex items-center gap-2 px-4 py-3 z-10">
+        <button onClick={() => navigate('/administracion')} className="min-h-[44px] min-w-[44px] flex items-center justify-center text-ink-muted hover:bg-surface-2 rounded-xl">
           <ArrowLeft className="w-5 h-5" />
         </button>
-        <h1 className="flex-1 text-lg font-semibold text-gray-800">Tipos de Programación</h1>
+        <h1 className="flex-1 text-lg font-semibold text-ink">Tipos de Programación</h1>
       </header>
 
       <main className="px-4 py-4 max-w-lg mx-auto">
         {creando && (
-          <div className="mb-4 bg-white rounded-xl border border-brand-200 p-4 flex flex-col gap-3">
-            <p className="text-sm font-medium text-gray-700">Nuevo tipo</p>
+          <div className="mb-4 bg-surface rounded-xl border border-accent-line p-4 flex flex-col gap-3">
+            <p className="text-sm font-medium text-ink">Nuevo tipo</p>
             <div className="flex items-center gap-2">
               <input
                 autoFocus
@@ -146,18 +146,18 @@ export function TiposProgramacionList() {
                 onChange={e => setNuevoNombre(e.target.value)}
                 onKeyDown={e => e.key === 'Enter' && handleCrear()}
                 placeholder="Nombre del tipo"
-                className="flex-1 h-10 px-3 border border-gray-200 rounded-lg text-sm focus:outline-hidden focus:ring-2 focus:ring-brand-300"
+                className="flex-1 h-10 px-3 border border-line rounded-lg text-sm focus:outline-hidden focus:ring-2 focus:ring-accent"
               />
               <button
                 onClick={handleCrear}
                 disabled={saving || !nuevoNombre.trim()}
-                className="min-h-[40px] min-w-[40px] flex items-center justify-center text-green-600 hover:bg-green-50 rounded-lg transition-colors disabled:opacity-50"
+                className="min-h-[40px] min-w-[40px] flex items-center justify-center text-success-ink hover:bg-success-soft rounded-lg transition-colors disabled:opacity-50"
               >
                 <Check className="w-5 h-5" />
               </button>
               <button
                 onClick={() => { setCreando(false); setNuevoNombre(''); }}
-                className="min-h-[40px] min-w-[40px] flex items-center justify-center text-gray-400 hover:bg-gray-100 rounded-lg transition-colors"
+                className="min-h-[40px] min-w-[40px] flex items-center justify-center text-ink-subtle hover:bg-surface-2 rounded-lg transition-colors"
               >
                 <X className="w-5 h-5" />
               </button>
@@ -169,11 +169,11 @@ export function TiposProgramacionList() {
         {loading ? (
           <OrbeLoader text="Cargando tipos..." />
         ) : tipos.length === 0 ? (
-          <p className="text-sm text-gray-400 text-center py-8">No hay tipos de programación</p>
+          <p className="text-sm text-ink-subtle text-center py-8">No hay tipos de programación</p>
         ) : (
           <div className="flex flex-col gap-3">
             {tipos.map(tipo => (
-              <div key={tipo.id} className="bg-white rounded-xl border border-gray-200 p-4">
+              <div key={tipo.id} className="bg-surface rounded-xl border border-line p-4">
                 {editandoId === tipo.id ? (
                   <div className="flex flex-col gap-3">
                     <div className="flex items-center gap-2">
@@ -182,18 +182,18 @@ export function TiposProgramacionList() {
                         value={editandoNombre}
                         onChange={e => setEditandoNombre(e.target.value)}
                         onKeyDown={e => e.key === 'Enter' && handleEditar()}
-                        className="flex-1 h-10 px-3 border border-gray-200 rounded-lg text-sm focus:outline-hidden focus:ring-2 focus:ring-brand-300"
+                        className="flex-1 h-10 px-3 border border-line rounded-lg text-sm focus:outline-hidden focus:ring-2 focus:ring-accent"
                       />
                       <button
                         onClick={handleEditar}
                         disabled={saving || !editandoNombre.trim()}
-                        className="min-h-[40px] min-w-[40px] flex items-center justify-center text-green-600 hover:bg-green-50 rounded-lg transition-colors disabled:opacity-50"
+                        className="min-h-[40px] min-w-[40px] flex items-center justify-center text-success-ink hover:bg-success-soft rounded-lg transition-colors disabled:opacity-50"
                       >
                         <Check className="w-5 h-5" />
                       </button>
                       <button
                         onClick={cancelarEdicion}
-                        className="min-h-[40px] min-w-[40px] flex items-center justify-center text-gray-400 hover:bg-gray-100 rounded-lg transition-colors"
+                        className="min-h-[40px] min-w-[40px] flex items-center justify-center text-ink-subtle hover:bg-surface-2 rounded-lg transition-colors"
                       >
                         <X className="w-5 h-5" />
                       </button>
@@ -207,19 +207,19 @@ export function TiposProgramacionList() {
                         className="w-3 h-3 rounded-full shrink-0"
                         style={{ backgroundColor: tipo.color }}
                       />
-                      <p className="font-medium text-gray-800 truncate">{tipo.nombre}</p>
+                      <p className="font-medium text-ink truncate">{tipo.nombre}</p>
                     </div>
                     <div className="flex items-center gap-1 shrink-0">
                       <button
                         onClick={() => iniciarEdicion(tipo)}
-                        className="min-h-[40px] min-w-[40px] flex items-center justify-center text-gray-400 hover:text-brand-700 hover:bg-brand-50 rounded-lg transition-colors"
+                        className="min-h-[40px] min-w-[40px] flex items-center justify-center text-ink-subtle hover:text-accent hover:bg-accent-soft-strong rounded-lg transition-colors"
                         title="Editar"
                       >
                         <Pencil className="w-4 h-4" />
                       </button>
                       <button
                         onClick={() => setConfirmEliminar(tipo)}
-                        className="min-h-[40px] min-w-[40px] flex items-center justify-center text-gray-400 hover:text-red-600 hover:bg-red-50 rounded-lg transition-colors"
+                        className="min-h-[40px] min-w-[40px] flex items-center justify-center text-ink-subtle hover:text-danger-ink hover:bg-danger-soft rounded-lg transition-colors"
                         title="Eliminar"
                       >
                         <Trash2 className="w-4 h-4" />

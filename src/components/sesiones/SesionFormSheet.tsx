@@ -44,9 +44,9 @@ export function SesionFormSheet({ isOpen, onClose, sesionExistente, onGuardado }
     <BottomSheet isOpen={isOpen} onClose={onClose} title={esEdicion ? 'Editar sesión' : 'Nueva sesión'}>
       <div className="flex flex-col gap-4">
         <div>
-          <label className="block text-sm font-medium text-gray-700 mb-1">Nombre *</label>
+          <label className="block text-sm font-medium text-ink mb-1">Nombre *</label>
           <input
-            className="w-full border border-gray-300 rounded-xl px-3 py-3 text-base"
+            className="w-full border border-line-strong rounded-xl px-3 py-3 text-base"
             placeholder="Ej: Domingo en la mañana"
             value={nombre}
             onChange={e => setNombre(e.target.value.slice(0, 80))}
@@ -56,10 +56,10 @@ export function SesionFormSheet({ isOpen, onClose, sesionExistente, onGuardado }
           />
         </div>
         <div>
-          <label className="block text-sm font-medium text-gray-700 mb-1">Fecha (opcional)</label>
+          <label className="block text-sm font-medium text-ink mb-1">Fecha (opcional)</label>
           <input
             type="date"
-            className="w-full border border-gray-300 rounded-xl px-3 py-3 text-base bg-white"
+            className="w-full border border-line-strong rounded-xl px-3 py-3 text-base bg-surface"
             value={fecha}
             onChange={e => setFecha(e.target.value)}
           />

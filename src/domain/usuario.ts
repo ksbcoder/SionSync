@@ -23,8 +23,8 @@ export interface UsuarioConRol extends Profile {
 export type RoleName = 'admin' | 'gestor_alabanza' | 'miembro_alabanza' | 'miembro_nuevo';
 
 export const ROLES_INFO: Record<RoleName, { label: string; description: string; color: string }> = {
-  admin: { label: 'Administrador', description: 'Acceso total', color: 'bg-red-100 text-red-800' },
-  gestor_alabanza: { label: 'Gestor de Alabanza', description: 'Administra programaciones', color: 'bg-purple-100 text-purple-800' },
-  miembro_alabanza: { label: 'Miembro de Alabanza', description: 'Gestiona canciones', color: 'bg-amber-100 text-amber-800' },
-  miembro_nuevo: { label: 'Miembro Nuevo', description: 'Pendiente de promoción', color: 'bg-blue-100 text-blue-800' },
+  admin: { label: 'Administrador', description: 'Acceso total', color: 'bg-red-500/15 text-red-300' },
+  gestor_alabanza: { label: 'Gestor de Alabanza', description: 'Administra programaciones', color: 'bg-purple-500/15 text-purple-300' },
+  miembro_alabanza: { label: 'Miembro de Alabanza', description: 'Gestiona canciones', color: 'bg-amber-500/15 text-amber-300' },
+  miembro_nuevo: { label: 'Miembro Nuevo', description: 'Pendiente de promoción', color: 'bg-blue-500/15 text-blue-300' },
 };

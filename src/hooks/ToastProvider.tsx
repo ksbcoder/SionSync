@@ -35,6 +35,7 @@ export function ToastProvider({ children }: { children: ReactNode }) {
       <div ref={containerRef}>
         <Toaster
           position="bottom-center"
+          theme="dark"
           closeButton
           toastOptions={{ style: { textAlign: 'left' } }}
         />

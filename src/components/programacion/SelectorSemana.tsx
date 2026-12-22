@@ -21,12 +21,12 @@ export function SelectorSemana({
   onSeleccionar: (fecha: string) => void;
 }) {
   return (
-    <div className="sticky top-[57px] bg-gray-50 px-4 pt-3 pb-2 z-10">
-      <div className="max-w-lg mx-auto bg-white rounded-xl border border-gray-200 px-2 py-2">
+    <div className="sticky top-[57px] bg-canvas px-4 pt-3 pb-2 z-10">
+      <div className="max-w-lg mx-auto bg-surface rounded-xl border border-line px-2 py-2">
         <div className="flex items-center gap-1">
           <button
             onClick={() => onSeleccionar(sumarDias(fecha, -7))}
-            className="min-h-[40px] min-w-[36px] flex items-center justify-center text-gray-500 hover:bg-gray-100 rounded-lg"
+            className="min-h-[40px] min-w-[36px] flex items-center justify-center text-ink-muted hover:bg-surface-2 rounded-lg"
             aria-label="Semana anterior"
           >
             <ChevronLeft className="w-5 h-5" />
@@ -42,13 +42,13 @@ export function SelectorSemana({
                   key={dia}
                   onClick={() => onSeleccionar(dia)}
                   className={`flex flex-col items-center py-1.5 rounded-lg transition-colors ${
-                    esSeleccionado ? 'bg-stage-bg text-white' : 'hover:bg-brand-100 text-gray-700'
+                    esSeleccionado ? 'bg-brand-600 text-white' : 'hover:bg-accent-soft-strong text-ink'
                   }`}
                 >
-                  <span className={`text-[10px] font-medium uppercase ${esSeleccionado ? 'text-white/70' : 'text-gray-400'}`}>
+                  <span className={`text-[10px] font-medium uppercase ${esSeleccionado ? 'text-indigo-100' : 'text-ink-subtle'}`}>
                     {LETRAS_DIA[i]}
                   </span>
-                  <span className={`text-sm font-semibold ${esHoy && !esSeleccionado ? 'text-brand-700' : ''}`}>
+                  <span className={`text-sm font-semibold ${esHoy && !esSeleccionado ? 'text-accent' : ''}`}>
                     {d.getDate()}
                   </span>
                   <span className="flex items-center gap-0.5 mt-1 h-1.5">
@@ -66,7 +66,7 @@ export function SelectorSemana({
           </div>
           <button
             onClick={() => onSeleccionar(sumarDias(fecha, 7))}
-            className="min-h-[40px] min-w-[36px] flex items-center justify-center text-gray-500 hover:bg-gray-100 rounded-lg"
+            className="min-h-[40px] min-w-[36px] flex items-center justify-center text-ink-muted hover:bg-surface-2 rounded-lg"
             aria-label="Semana siguiente"
           >
             <ChevronRight className="w-5 h-5" />
@@ -75,7 +75,7 @@ export function SelectorSemana({
         {fecha !== hoy() && (
           <button
             onClick={() => onSeleccionar(hoy())}
-            className="block w-full text-center text-xs text-brand-500 mt-1.5"
+            className="block w-full text-center text-xs text-accent mt-1.5"
           >
             Volver a hoy
           </button>

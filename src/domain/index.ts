@@ -2,7 +2,7 @@ export type { Cancion, CancionInsert } from './cancion';
 export { TONALIDADES } from './cancion';
 
 export type { Seccion, SeccionInsert, SeccionGenerada, TipoSeccion } from './seccion';
-export { TIPOS_SECCION, calcularSiguienteOrden } from './seccion';
+export { TIPOS_SECCION, calcularSiguienteOrden, LARGO_MAXIMO_LETRA_IA } from './seccion';
 
 export type { SegmentoAcorde } from './chordpro';
 export { parseLinea, parseLetra, tieneAcordes, extraerAcordes, reemplazarAcordes } from './chordpro';

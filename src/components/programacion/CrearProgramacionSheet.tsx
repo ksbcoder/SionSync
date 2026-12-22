@@ -42,16 +42,16 @@ export function CrearProgramacionSheet({ isOpen, onClose, programacionesExistent
         {loadingTipos ? (
           <OrbeLoader text="Cargando tipos..." />
         ) : tiposDisponibles.length === 0 ? (
-          <p className="text-sm text-gray-400 py-4 text-center">Ya existen programaciones para todos los tipos</p>
+          <p className="text-sm text-ink-subtle py-4 text-center">Ya existen programaciones para todos los tipos</p>
         ) : (
           tiposDisponibles.map(tipo => (
             <button
               key={tipo.id}
               onClick={() => handleCrear(tipo.id)}
               disabled={loading}
-              className="w-full text-left p-4 rounded-xl hover:bg-gray-50 border border-gray-200 transition-colors disabled:opacity-50"
+              className="w-full text-left p-4 rounded-xl hover:bg-surface-2 border border-line transition-colors disabled:opacity-50"
             >
-              <span className="font-medium text-gray-800">{tipo.nombre}</span>
+              <span className="font-medium text-ink">{tipo.nombre}</span>
             </button>
           ))
         )}

@@ -17,10 +17,10 @@ export function LetraConAcordes({ letra, presentacion = false }: LetraConAcordes
   const lineas = parseLetra(letra);
   const textoClase = presentacion
     ? 'text-xl leading-loose text-stage-text'
-    : 'text-lg leading-relaxed text-gray-800';
+    : 'text-lg leading-relaxed text-ink';
   const acordeClase = presentacion
     ? 'text-chord-light'
-    : 'text-chord-dark';
+    : 'text-chord-light';
 
   return (
     <div className={`whitespace-pre-wrap ${textoClase}`}>

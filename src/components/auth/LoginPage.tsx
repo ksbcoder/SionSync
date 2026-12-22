@@ -86,25 +86,25 @@ export function LoginPage() {
   };
 
   return (
-    <div className="min-h-svh bg-app flex flex-col items-center justify-center px-4">
+    <div className="min-h-svh bg-canvas flex flex-col items-center justify-center px-4">
       <div className="w-full max-w-sm">
         <div className="flex items-center gap-3 justify-center mb-8">
-          <Music2 className="w-8 h-8 text-brand-700" />
-          <h1 className="text-3xl font-bold text-brand-900">SionSync</h1>
+          <Music2 className="w-8 h-8 text-accent" />
+          <h1 className="text-3xl font-bold text-accent-strong">SionSync</h1>
         </div>
 
-        <div className="bg-white rounded-2xl border border-brand-100 p-6 shadow-xs">
-          <h2 className="text-lg font-semibold text-slate-800 mb-4 text-center">
+        <div className="bg-surface rounded-2xl border border-accent-line p-6 shadow-xs">
+          <h2 className="text-lg font-semibold text-ink mb-4 text-center">
             {isRegister ? 'Crear cuenta' : 'Iniciar sesión'}
           </h2>
 
           {errorInfo && (
-            <div className="bg-red-50 text-red-700 text-sm px-4 py-2 rounded-xl mb-4">
+            <div className="bg-danger-soft text-danger-ink text-sm px-4 py-2 rounded-xl mb-4">
               <p>{errorInfo.message}</p>
               {errorInfo.action && (
                 <button
                   onClick={errorInfo.action.onClick}
-                  className="mt-1 text-brand-700 font-medium hover:underline"
+                  className="mt-1 text-accent font-medium hover:underline"
                 >
                   {errorInfo.action.label}
                 </button>
@@ -113,7 +113,7 @@ export function LoginPage() {
           )}
 
           {successMsg && (
-            <div className="bg-green-50 text-green-700 text-sm px-4 py-2 rounded-xl mb-4">
+            <div className="bg-success-soft text-success-ink text-sm px-4 py-2 rounded-xl mb-4">
               {successMsg}
             </div>
           )}
@@ -125,7 +125,7 @@ export function LoginPage() {
               value={email}
               onChange={e => setEmail(e.target.value)}
               required
-              className="w-full px-4 py-3 rounded-xl border border-gray-200 focus:outline-hidden focus:border-brand-400 text-sm"
+              className="w-full px-4 py-3 rounded-xl border border-line focus:outline-hidden focus:border-accent text-sm"
             />
             <div className="relative">
               <input
@@ -135,12 +135,12 @@ export function LoginPage() {
                 onChange={e => setPassword(e.target.value)}
                 required
                 minLength={6}
-                className="w-full px-4 py-3 pr-11 rounded-xl border border-gray-200 focus:outline-hidden focus:border-brand-400 text-sm"
+                className="w-full px-4 py-3 pr-11 rounded-xl border border-line focus:outline-hidden focus:border-accent text-sm"
               />
               <button
                 type="button"
                 onClick={() => setShowPassword(!showPassword)}
-                className="absolute right-3 top-1/2 -translate-y-1/2 text-gray-400 hover:text-gray-600 transition-colors"
+                className="absolute right-3 top-1/2 -translate-y-1/2 text-ink-subtle hover:text-ink-muted transition-colors"
                 tabIndex={-1}
               >
                 {showPassword ? <EyeOff className="w-5 h-5" /> : <Eye className="w-5 h-5" />}
@@ -156,12 +156,12 @@ export function LoginPage() {
             </button>
 
             {isRegister && (
-              <p className="text-xs text-slate-400 text-center leading-relaxed">
+              <p className="text-xs text-ink-subtle text-center leading-relaxed">
                 Al registrarte, aceptas nuestra{' '}
                 <button
                   type="button"
                   onClick={() => setShowPolitica(true)}
-                  className="text-brand-700 font-medium hover:underline"
+                  className="text-accent font-medium hover:underline"
                 >
                   Política de Tratamiento de Datos Personales
                 </button>
@@ -172,16 +172,16 @@ export function LoginPage() {
 
           <div className="relative my-5">
             <div className="absolute inset-0 flex items-center">
-              <div className="w-full border-t border-gray-200" />
+              <div className="w-full border-t border-line" />
             </div>
             <div className="relative flex justify-center text-xs">
-              <span className="bg-white px-3 text-slate-400">o continúa con</span>
+              <span className="bg-surface px-3 text-ink-subtle">o continúa con</span>
             </div>
           </div>
 
           <button
             onClick={signInWithGoogle}
-            className="w-full flex items-center justify-center gap-3 border border-gray-200 py-3 rounded-xl hover:bg-gray-50 transition-colors text-sm font-medium text-slate-700"
+            className="w-full flex items-center justify-center gap-3 border border-line py-3 rounded-xl hover:bg-surface-2 transition-colors text-sm font-medium text-ink"
           >
             <svg className="w-5 h-5" viewBox="0 0 24 24">
               <path fill="#4285F4" d="M22.56 12.25c0-.78-.07-1.53-.2-2.25H12v4.26h5.92a5.06 5.06 0 0 1-2.2 3.32v2.77h3.57c2.08-1.92 3.28-4.74 3.28-8.1z" />
@@ -192,11 +192,11 @@ export function LoginPage() {
             Google
           </button>
 
-          <p className="text-center text-sm text-slate-400 mt-5">
+          <p className="text-center text-sm text-ink-subtle mt-5">
             {isRegister ? '¿Ya tienes cuenta?' : '¿No tienes cuenta?'}{' '}
             <button
               onClick={() => isRegister ? switchToLogin() : switchToRegister()}
-              className="text-brand-700 font-medium hover:underline"
+              className="text-accent font-medium hover:underline"
             >
               {isRegister ? 'Inicia sesión' : 'Regístrate'}
             </button>

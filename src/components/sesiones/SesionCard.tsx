@@ -34,11 +34,11 @@ export function SesionCard({ sesion, onEdit, onDelete }: Props) {
   return (
     <SwipeableCard actions={actions}>
       <div
-        className="bg-white p-4 cursor-pointer active:bg-indigo-50"
+        className="bg-surface p-4 cursor-pointer active:bg-accent-soft"
         onClick={() => navigate(`/sesion/${sesion.id}`)}
       >
-        <h3 className="font-semibold text-lg text-gray-900 leading-tight">{sesion.nombre}</h3>
-        <div className="flex items-center gap-2 mt-1 text-sm text-gray-500 flex-wrap">
+        <h3 className="font-semibold text-lg text-ink leading-tight">{sesion.nombre}</h3>
+        <div className="flex items-center gap-2 mt-1 text-sm text-ink-muted flex-wrap">
           {sesion.fecha && <span className="capitalize">{formatFecha(sesion.fecha)}</span>}
           <span className="flex items-center gap-1">
             <Music2 className="w-3.5 h-3.5" />
