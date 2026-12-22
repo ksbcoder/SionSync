@@ -87,7 +87,7 @@ export function DividirLetraSheet({ isOpen, onClose, onAplicar, onProcesandoChan
   };
 
   return (
-    <BottomSheet isOpen={isOpen} onClose={onClose} title="Dividir letra en secciones">
+    <BottomSheet isOpen={isOpen} onClose={onClose} title="Dividir letra en secciones" pantallaCompleta>
       <div className="flex flex-col gap-4 flex-1 min-h-0">
         {fase === 'pegar' && (
           <>
@@ -126,9 +126,12 @@ export function DividirLetraSheet({ isOpen, onClose, onAplicar, onProcesandoChan
               palette={PALETA_ONDA}
               source={orbe}
               revealed={revelado}
-              className="rounded-xl"
+              // La onda ocupa todo el alto libre de la hoja: el marco queda fijo y
+              // las dos vistas (orbe y secciones) se superponen a ese mismo tamaño.
+              className="flex-1 min-h-0 rounded-xl"
+              style={{ gridTemplateRows: 'minmax(0, 1fr)' }}
               revealedContent={secciones && (
-                <div className="flex flex-col gap-3 bg-surface">
+                <div className="h-full overflow-y-auto flex flex-col gap-3 bg-surface">
                   <div className="flex items-start gap-2.5 bg-accent-soft border border-accent-line rounded-xl p-3">
                     <span className="shrink-0 mt-px">
                       <OrbePensante state="breathing" size={20} label="Letra ordenada" />
@@ -150,7 +153,7 @@ export function DividirLetraSheet({ isOpen, onClose, onAplicar, onProcesandoChan
                 </div>
               )}
             >
-              <div className="min-h-72 flex flex-col items-center justify-center gap-4 bg-surface" role="status">
+              <div className="h-full flex flex-col items-center justify-center gap-4 bg-surface" role="status">
                 <span ref={orbe} className="inline-flex">
                   <OrbePensante state="solving" size={64} label="Ordenando tu letra…" />
                 </span>
